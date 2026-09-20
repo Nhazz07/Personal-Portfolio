@@ -30,10 +30,10 @@ export const PROJECTS = [
     demo: 'https://reiatsu-project-rvei.vercel.app/',
   },
   {
-    title: 'Student Grade Management System',
+    title: 'Student Management System Frontend',
     description:
-      'A Java OOP application for recording students, computing grades, and managing academic records through a clean class-based structure.',
-    tech: ['Java', 'OOP'],
+      '',
+    tech: ['JavaScript', 'Reactjs', 'Tailwind css'],
      image: ComingSoon,
     github: '#',
     demo: '#',

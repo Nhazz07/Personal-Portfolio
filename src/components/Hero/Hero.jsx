@@ -4,17 +4,11 @@ import { SOCIAL_LINKS } from '../../data/social'
 import { useTypewriter } from '../../hooks/useTypewriter'
 import HeroBackground from './HeroBackground'
 import Gin from '../../assets/images/gin.jpg'
-
-const ROLES = [
-  'Full Stack Developer',
-  'Java & Spring Boot Learner',
-  'React Developer',
-  'UX/UI Designer',
-  'Aspiring Banking-Industry Engineer',
-]
-
+import { useLanguage } from '../../context/LanguageContext'
+import Resume from "../../assets/resume/SUMPANHA.pdf"
 function Hero() {
-  const typedRole = useTypewriter(ROLES)
+  const { t } = useLanguage()
+  const typedRole = useTypewriter(t('hero.roles'))
 
   return (
     <section
@@ -41,13 +35,13 @@ function Hero() {
           transition={{ duration: 0.5 }}
           className="glass rounded-full px-4 py-1.5 font-mono text-xs text-mist-muted"
         >
-          Hey, I'm
+          {t('hero.greeting')}
         </motion.span>
 
         {/* Profile Image */}
         <motion.img
           src={Gin}
-          alt="Nhazz"
+          alt={t('hero.imageAlt')}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
@@ -85,10 +79,7 @@ function Hero() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="max-w-xl text-sm text-mist-muted sm:text-base"
         >
-          Software Engineering student at Limkokwing University, building
-          backend systems with Java and Spring Boot while sharpening
-          full-stack skills with React — aiming for a banking-industry
-          internship.
+          {t('hero.description')}
         </motion.p>
 
         {/* Buttons */}
@@ -99,8 +90,8 @@ function Hero() {
           className="flex flex-wrap items-center justify-center gap-4"
         >
           <a
-            href="/resume.pdf"
-            download
+            href={Resume}
+            download = "SUMPANHA.pdf"
             className="flex items-center gap-2 rounded-full bg-linear-to-r from-electric to-violet px-6 py-3 text-sm font-medium text-mist transition-transform hover:scale-[1.03]"
           >
             <FileDown size={16} />
@@ -111,7 +102,7 @@ function Hero() {
             href="#contact"
             className="flex items-center gap-2 rounded-full border border-border-strong px-6 py-3 text-sm font-medium text-mist transition-colors hover:border-violet"
           >
-            Contact Me
+            {t('hero.contactMe')}
             <ArrowRight size={16} />
           </a>
         </motion.div>

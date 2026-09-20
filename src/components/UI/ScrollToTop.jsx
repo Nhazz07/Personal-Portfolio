@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUp } from 'lucide-react'
+import { useLanguage } from '../../context/LanguageContext'
 
 function ScrollToTop() {
+  const { t } = useLanguage()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -43,7 +45,7 @@ function ScrollToTop() {
         <motion.button
           type="button"
           onClick={scrollToTop}
-          aria-label="Scroll back to top"
+          aria-label={t('accessibility.scrollToTop')}
           initial={{
             opacity: 0,
             scale: 0.6,

@@ -1,7 +1,10 @@
 import { Code2, ExternalLink } from 'lucide-react'
 import RevealOnScroll from '../UI/RevealOnScroll'
+import { useLanguage } from '../../context/LanguageContext'
 
 function ProjectCard({ title, description, tech, github, demo, image, delay }) {
+  const { t } = useLanguage()
+
   return (
     <RevealOnScroll
       delay={delay}
@@ -10,7 +13,7 @@ function ProjectCard({ title, description, tech, github, demo, image, delay }) {
       <div className="mb-4 h-32 overflow-hidden rounded-xl">
         <img
           src={image}
-          alt={`${title} project preview`}
+          alt={`${title} ${t('projects.previewAlt')}`}
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       </div>
@@ -41,7 +44,7 @@ function ProjectCard({ title, description, tech, github, demo, image, delay }) {
           rel="noreferrer"
           className="flex items-center gap-1.5 text-xs text-mist-muted transition-colors hover:text-mist"
         >
-          <Code2 size={14} /> Code
+          <Code2 size={14} /> {t('projects.code')}
         </a>
 
         <a
@@ -50,7 +53,7 @@ function ProjectCard({ title, description, tech, github, demo, image, delay }) {
           rel="noreferrer"
           className="flex items-center gap-1.5 text-xs text-mist-muted transition-colors hover:text-mist"
         >
-          <ExternalLink size={14} /> Live Demo
+          <ExternalLink size={14} /> {t('projects.liveDemo')}
         </a>
       </div>
     </RevealOnScroll>

@@ -23,6 +23,7 @@
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
+  --font-khmer: "Noto Sans Khmer", "Inter", sans-serif;
 }
 
 [data-theme="light"] {
@@ -53,6 +54,23 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  :lang(km) body {
+    font-family: var(--font-khmer);
+  }
+
+  :lang(km) h1,
+  :lang(km) h2,
+  :lang(km) h3,
+  :lang(km) h4,
+  :lang(km) .font-display {
+    font-family: var(--font-khmer);
+  }
+
+  :lang(km) .font-mono {
+    font-family: var(--font-khmer);
+    letter-spacing: normal;
   }
 
   h1, h2, h3, h4 {

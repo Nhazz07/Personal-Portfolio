@@ -1,7 +1,9 @@
 import { NAV_LINKS } from '../../constants/navLinks'
 import { SOCIAL_LINKS } from '../../data/social'
+import { useLanguage } from '../../context/LanguageContext'
 
 function Footer() {
+  const { t } = useLanguage()
   const year = new Date().getFullYear()
 
   return (
@@ -12,8 +14,7 @@ function Footer() {
             Nhazz<span className="text-gradient">.</span>
           </a>
           <p className="mt-2 max-w-xs text-sm text-mist-muted">
-            Software Engineering student building backend systems with Java
-            & Spring Boot.
+            {t('footer.description')}
           </p>
         </div>
 
@@ -24,7 +25,7 @@ function Footer() {
                 href={link.href}
                 className="text-sm text-mist-muted transition-colors hover:text-mist"
               >
-                {link.label}
+                {t(`nav.${link.key}`)}
               </a>
             </li>
           ))}
@@ -47,7 +48,7 @@ function Footer() {
       </div>
 
       <p className="mt-10 text-center font-mono text-xs text-mist-faint">
-        © {year} Nhazz. Built with React, Vite & Tailwind CSS.
+        © {year} Nhazz. {t('footer.builtWith')}
       </p>
     </footer>
   )

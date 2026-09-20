@@ -19,28 +19,13 @@ import {
 
 import SectionHeading from '../UI/SectionHeading'
 import RevealOnScroll from '../UI/RevealOnScroll'
+import { useLanguage } from '../../context/LanguageContext'
 
 const CARDS = [
-  {
-    icon: GraduationCap,
-    title: 'University',
-    text: 'Software Engineering student at Limkokwing University, Cambodia (2024–2028).',
-  },
-  {
-    icon: Target,
-    title: 'Current Goal',
-    text: 'Landing a backend-focused internship in the banking industry, working with Java & Spring Boot.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Learning Journey',
-    text: 'Started with Java and C++ fundamentals, moved into web development with React, and am now deepening my backend skills.',
-  },
-  {
-    icon: Rocket,
-    title: 'Future Learning Journey',
-    text: 'Deepening my backend skills with Java and Spring Boot while continuing to grow in React, system design, databases, and cloud technologies — with the goal of becoming a strong full-stack and backend engineer.',
-  },
+  { icon: GraduationCap },
+  { icon: Target },
+  { icon: Sparkles },
+  { icon: Rocket },
 ]
 
 const TECHNOLOGIES = [
@@ -67,14 +52,17 @@ const TECHNOLOGIES = [
 ]
 
 function About() {
+  const { t } = useLanguage()
+  const aboutCards = t('about.cards')
+
   return (
     <section id="about" className="px-6 py-28">
       <div className="mx-auto max-w-6xl">
 
         <SectionHeading
-          eyebrow="About Me"
-          title="A bit about my journey"
-          subtitle="Backend-focused, frontend-capable, and endlessly curious."
+          eyebrow={t('about.eyebrow')}
+          title={t('about.title')}
+          subtitle={t('about.subtitle')}
         />
 
         <div className="grid gap-6 md:grid-cols-2">
@@ -106,7 +94,7 @@ function About() {
                   </h3>
 
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-teal">
-                    Software Engineering <br />Student
+                    {t('about.student')}
                   </p>
                 </div>
 
@@ -143,25 +131,18 @@ function About() {
             <div className="relative">
 
               <p className="text-sm leading-relaxed text-mist-muted sm:text-base">
-                I'm a software engineering student who got into programming
-                through Java fundamentals and C++, and have been building
-                things ever since — from console applications to full React
-                frontends. These days, my focus is shifting toward backend
-                development with Java and Spring Boot, with an eye on breaking
-                into the banking industry as a backend engineer.
+                {t('about.paragraphs.0')}
               </p>
 
               <p className="mt-4 text-sm leading-relaxed text-mist-muted sm:text-base">
-                Outside of coursework, I run Anteiku Shop, an anime merchandise
-                business, which has taught me as much about execution and
-                customer trust as any classroom project has about code.
+                {t('about.paragraphs.1')}
               </p>
 
               <a
               href="#experience"
                 className="group mt-7 flex items-center gap-2 font-medium text-violet transition-colors hover:text-electric"
               >
-                View my journey
+                {t('about.viewJourney')}
 
                 <ArrowRight
                   size={16}
@@ -176,9 +157,9 @@ function About() {
           {/* Journey Cards */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
 
-            {CARDS.map(({ icon: Icon, title, text }, i) => (
+            {CARDS.map(({ icon: Icon }, i) => (
               <RevealOnScroll
-                key={title}
+                key={aboutCards[i].title}
                 delay={i * 0.08}
                 className="glass rounded-2xl p-6"
               >
@@ -191,11 +172,11 @@ function About() {
                 </div>
 
                 <h3 className="mb-1 font-display text-base font-semibold text-mist">
-                  {title}
+                  {aboutCards[i].title}
                 </h3>
 
                 <p className="text-sm leading-relaxed text-mist-muted">
-                  {text}
+                  {aboutCards[i].text}
                 </p>
 
               </RevealOnScroll>

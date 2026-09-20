@@ -2,8 +2,12 @@ import { ArrowRight } from 'lucide-react'
 import { SERVICES } from '../../data/services'
 import RevealOnScroll from '../UI/RevealOnScroll'
 import SectionHeading from '../UI/SectionHeading'
+import { useLanguage } from '../../context/LanguageContext'
 
 function Services() {
+  const { t } = useLanguage()
+  const translatedItems = t('services.items')
+
   return (
     <section id="services" className="relative overflow-hidden px-6 py-28">
 
@@ -14,18 +18,18 @@ function Services() {
 
         {/* Heading */}
         <SectionHeading
-          eyebrow="Services"
-          title="What I can help with"
-          subtitle="Turning ideas into reliable, scalable, and user-friendly solutions through clean code and modern technologies."
+          eyebrow={t('services.eyebrow')}
+          title={t('services.title')}
+          subtitle={t('services.subtitle')}
         />
 
         {/* Services Grid */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
           {SERVICES.map(
-            ({ icon: Icon, title, description }, i) => (
+            ({ icon: Icon }, i) => (
               <RevealOnScroll
-                key={title}
+                key={translatedItems[i].title}
                 delay={(i % 3) * 0.08}
                 className="
                   group relative overflow-hidden rounded-2xl
@@ -87,7 +91,7 @@ function Services() {
                     font-semibold
                     text-mist
                   ">
-                    {title}
+                    {translatedItems[i].title}
                   </h3>
 
                   <p className="
@@ -96,7 +100,7 @@ function Services() {
                     leading-relaxed
                     text-mist-muted
                   ">
-                    {description}
+                    {translatedItems[i].description}
                   </p>
 
                   {/* Related projects */}
@@ -104,7 +108,7 @@ function Services() {
   href="#projects"
   className="group mt-5 inline-flex items-center gap-2 text-sm font-medium text-violet transition-colors hover:text-electric"
 >
-  See related projects
+  {t('services.relatedProjects')}
   <ArrowRight
     size={15}
     className="transition-transform group-hover:translate-x-1"
@@ -162,7 +166,7 @@ function Services() {
               uppercase tracking-[0.2em]
               text-teal
             ">
-              Always learning
+              {t('services.alwaysLearning')}
             </p>
 
             <h3 className="
@@ -173,7 +177,7 @@ function Services() {
               text-mist
               sm:text-2xl
             ">
-              Building today, improving tomorrow.
+              {t('services.statementTitle')}
             </h3>
 
             <p className="
@@ -183,9 +187,7 @@ function Services() {
               leading-relaxed
               text-mist-muted
             ">
-              My goal isn't just to write code.
-              It's to understand how systems work,
-              build them properly, and keep getting better.
+              {t('services.statement')}
             </p>
 
           </div>

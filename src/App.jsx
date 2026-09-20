@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { ThemeProvider } from './context/ThemeContext'
+import { LanguageProvider } from './context/LanguageContext'
 import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import About from './components/About/About'
@@ -27,26 +28,28 @@ function App() {
 
   return (
     <ThemeProvider>
-      <AnimatePresence>{isLoading && <LoadingScreen />}</AnimatePresence>
+      <LanguageProvider>
+        <AnimatePresence>{isLoading && <LoadingScreen />}</AnimatePresence>
 
-      <ScrollProgress />
-      <Navbar />
+        <ScrollProgress />
+        <Navbar />
 
-      <main className="bg-ink text-mist">
-        <Hero />
-        <About />
-        <Skills />
-        <Education />
-        <Experience />
-        <Services />
-        <Projects />
-        <Statistics />
-        <Testimonials />
-        <Contact />
-      </main>
+        <main className="bg-ink text-mist">
+          <Hero />
+          <About />
+          <Skills />
+          <Education />
+          <Experience />
+          <Services />
+          <Projects />
+          <Statistics />
+          <Testimonials />
+          <Contact />
+        </main>
 
-      <Footer />
-      <ScrollToTop />
+        <Footer />
+        <ScrollToTop />
+      </LanguageProvider>
     </ThemeProvider>
   )
 }

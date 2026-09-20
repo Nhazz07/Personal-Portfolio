@@ -3,8 +3,11 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import { NAV_LINKS } from '../../constants/navLinks'
 import ThemeToggle from '../UI/ThemeToggle'
+import LanguageSwitcher from '../UI/LanguageSwitcher'
+import { useLanguage } from '../../context/LanguageContext'
 
 function Navbar() {
+  const { t } = useLanguage()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
 
@@ -52,29 +55,31 @@ function Navbar() {
                   href={link.href}
                   className="text-sm text-mist-muted transition-colors hover:text-mist"
                 >
-                  {link.label}
+                  {t(`nav.${link.key}`)}
                 </a>
               </li>
             ))}
           </ul>
 
           <div className="hidden items-center gap-3 md:flex">
+            <LanguageSwitcher />
             <ThemeToggle />
             <a
               href="#contact"
               className="rounded-full bg-gradient-to-r from-electric to-violet px-5 py-2 text-sm font-medium text-mist transition-transform hover:scale-[1.03]"
             >
-              Let's talk
+              {t('nav.talk')}
             </a>
           </div>
 
           {/* Mobile controls */}
           <div className="flex items-center gap-2 md:hidden">
+            <LanguageSwitcher className="px-2 text-[11px]" />
             <ThemeToggle />
             <button
               type="button"
               onClick={() => setIsMobileOpen((prev) => !prev)}
-              aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
+              aria-label={isMobileOpen ? t('accessibility.closeMenu') : t('accessibility.openMenu')}
               aria-expanded={isMobileOpen}
               className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-mist"
             >
@@ -102,7 +107,7 @@ function Navbar() {
                     onClick={closeMobile}
                     className="text-base text-mist-muted transition-colors hover:text-mist"
                   >
-                    {link.label}
+                    {t(`nav.${link.key}`)}
                   </a>
                 </li>
               ))}
@@ -112,7 +117,7 @@ function Navbar() {
               onClick={closeMobile}
               className="mt-6 block rounded-full bg-gradient-to-r from-electric to-violet px-5 py-2.5 text-center text-sm font-medium text-mist"
             >
-              Let's talk
+              {t('nav.talk')}
             </a>
           </motion.div>
         )}

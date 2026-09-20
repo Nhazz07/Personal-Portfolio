@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion'
+import { useLanguage } from '../../context/LanguageContext'
 
 function LoadingScreen() {
+  const { t } = useLanguage()
   return (
     <motion.div
       initial={{ opacity: 1 }}
@@ -21,8 +23,8 @@ function LoadingScreen() {
           repeatType: 'reverse',
         }}
       >
-        WELCOME TO MY PERSONAL
-        <span className="text-gradient"> PORTFOLIO</span>
+        {t('loading.welcome')}
+        <span className="text-gradient"> {t('loading.portfolio')}</span>
       </motion.span>
     </motion.div>
   )

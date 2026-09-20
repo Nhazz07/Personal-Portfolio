@@ -2,17 +2,20 @@ import { GraduationCap } from 'lucide-react'
 import SectionHeading from '../UI/SectionHeading'
 import RevealOnScroll from '../UI/RevealOnScroll'
 import { EDUCATION } from '../../data/education'
+import { useLanguage } from '../../context/LanguageContext'
 
 function Education() {
+  const { t } = useLanguage()
+  const translatedItems = t('education.items')
   return (
     <section id="education" className="px-6 py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl">
 
         {/* Heading */}
         <SectionHeading
-          eyebrow="Education"
-          title="Academic background"
-          subtitle="The foundation behind my software engineering journey."
+          eyebrow={t('education.eyebrow')}
+          title={t('education.title')}
+          subtitle={t('education.subtitle')}
         />
 
         {/* Education Timeline */}
@@ -40,6 +43,7 @@ function Education() {
           <div className="relative z-10 space-y-10 lg:space-y-16">
 
             {EDUCATION.map((item, i) => {
+              const translatedItem = translatedItems[i]
               const isLeft = i % 2 === 0
 
               return (
@@ -188,7 +192,7 @@ function Education() {
                             text-mist
                           "
                         >
-                          {item.degree}
+                          {translatedItem.degree}
                         </h3>
 
                         <p
@@ -228,7 +232,7 @@ function Education() {
                         sm:text-base
                       "
                     >
-                      {item.description}
+                      {translatedItem.description}
                     </p>
 
                   </RevealOnScroll>

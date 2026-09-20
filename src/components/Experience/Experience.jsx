@@ -8,6 +8,7 @@ import {
 import SectionHeading from '../UI/SectionHeading'
 import RevealOnScroll from '../UI/RevealOnScroll'
 import { EXPERIENCE, AVAILABILITY } from '../../data/experience'
+import { useLanguage } from '../../context/LanguageContext'
 
 const EXPERIENCE_ICONS = [
   GraduationCap,
@@ -15,15 +16,18 @@ const EXPERIENCE_ICONS = [
 ]
 
 function Experience() {
+  const { t } = useLanguage()
+  const translatedItems = t('experience.items')
+  const translatedAvailability = t('experience.availability')
   return (
     <section id="experience" className="px-6 py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-6xl">
 
         {/* Heading */}
         <SectionHeading
-          eyebrow="Experience"
-          title="What I've been doing"
-          subtitle="My academic journey and growth so far."
+          eyebrow={t('experience.eyebrow')}
+          title={t('experience.title')}
+          subtitle={t('experience.subtitle')}
         />
 
         {/* =========================
@@ -51,6 +55,7 @@ function Experience() {
           <div className="relative z-10 space-y-10 lg:space-y-16">
 
             {EXPERIENCE.map((item, i) => {
+              const translatedItem = translatedItems[i]
               const Icon = EXPERIENCE_ICONS[i] || Code2
               const isLeft = i % 2 === 0
 
@@ -155,7 +160,7 @@ function Experience() {
                           text-teal
                         "
                       >
-                        {item.period}
+                        {translatedItem.period}
                       </span>
                     </div>
 
@@ -199,7 +204,7 @@ function Experience() {
                             text-mist
                           "
                         >
-                          {item.role}
+                          {translatedItem.role}
                         </h3>
 
                         <p
@@ -210,7 +215,7 @@ function Experience() {
                             text-violet
                           "
                         >
-                          {item.org}
+                          {translatedItem.org}
                         </p>
                       </div>
 
@@ -239,7 +244,7 @@ function Experience() {
                         sm:text-base
                       "
                     >
-                      {item.description}
+                      {translatedItem.description}
                     </p>
 
                   </RevealOnScroll>
@@ -329,11 +334,11 @@ function Experience() {
                   text-mist
                 "
               >
-                Open to opportunities
+                {t('experience.openToOpportunities')}
               </h3>
 
               <p className="mt-1 text-sm text-mist-muted">
-                Currently available for
+                {t('experience.currentlyAvailable')}
               </p>
             </div>
 
@@ -350,7 +355,7 @@ function Experience() {
               gap-3
             "
           >
-            {AVAILABILITY.map((role) => (
+            {AVAILABILITY.map((role, i) => (
               <span
                 key={role}
                 className="
@@ -376,7 +381,7 @@ function Experience() {
                   className="text-teal"
                 />
 
-                {role}
+                {translatedAvailability[i]}
               </span>
             ))}
           </div>

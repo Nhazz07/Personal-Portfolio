@@ -1,8 +1,11 @@
-import SectionHeading from '../UI/SectionHeading'
 import RevealOnScroll from '../UI/RevealOnScroll'
 import { STATISTICS } from '../../data/statistics'
+import { useLanguage } from '../../context/LanguageContext'
 
 function Statistics() {
+  const { t } = useLanguage()
+  const labels = t('statistics')
+
   return (
     <section className="px-6 py-20 sm:py-24 lg:py-28">
       <div className="mx-auto max-w-5xl">
@@ -10,9 +13,9 @@ function Statistics() {
         <RevealOnScroll className="glass overflow-hidden rounded-2xl">
           <div className="grid grid-cols-2 divide-x divide-y divide-border sm:grid-cols-4 sm:divide-y-0">
 
-            {STATISTICS.map(({ icon: Icon, label, value }, i) => (
+            {STATISTICS.map(({ icon: Icon, value }, i) => (
               <RevealOnScroll
-                key={label}
+                key={labels[i]}
                 delay={i * 0.08}
                 className="group flex flex-col items-center justify-center p-6 text-center sm:p-8"
               >
@@ -28,7 +31,7 @@ function Statistics() {
                 </span>
 
                 <span className="mt-2 text-xs text-mist-muted sm:text-sm">
-                  {label}
+                  {labels[i]}
                 </span>
               </RevealOnScroll>
             ))}

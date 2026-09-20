@@ -1,8 +1,10 @@
 import SectionHeading from '../UI/SectionHeading'
 import SkillMarquee from './SkillMarquee'
 import { SKILL_GROUPS } from '../../data/skills'
+import { useLanguage } from '../../context/LanguageContext'
 
 function Skills() {
+  const { t } = useLanguage()
   // Combine all skills from your existing skill groups
   const allSkills = [
     ...new Set(
@@ -22,9 +24,9 @@ function Skills() {
       <div className="mx-auto max-w-6xl">
 
         <SectionHeading
-          eyebrow="Skills"
-          title="Tools I build with"
-          subtitle="A growing toolkit spanning frontend, backend, and the languages underneath both."
+          eyebrow={t('skills.eyebrow')}
+          title={t('skills.title')}
+          subtitle={t('skills.subtitle')}
         />
 
         <div className="relative mt-16 space-y-8">

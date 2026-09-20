@@ -4,10 +4,12 @@ import { Mail, Send } from 'lucide-react'
 import SectionHeading from '../UI/SectionHeading'
 import RevealOnScroll from '../UI/RevealOnScroll'
 import { SOCIAL_LINKS } from '../../data/social'
+import { useLanguage } from '../../context/LanguageContext'
 
 const CONTACT_EMAIL = 'sumpanha1460@gmail.com'
 
 function Contact() {
+  const { t } = useLanguage()
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -38,7 +40,7 @@ function Contact() {
 
       console.log(result)
 
-      alert('✅ Message sent successfully!')
+      alert(t('contact.success'))
 
       setForm({
         name: '',
@@ -49,7 +51,7 @@ function Contact() {
       console.error('EmailJS Error:', error)
 
       alert(
-        `Error: ${error.text || error.message || 'Unknown error'}`
+        `${t('contact.error')}: ${error.text || error.message || t('contact.unknownError')}`
       )
     }
   }
@@ -59,9 +61,9 @@ function Contact() {
       <div className="mx-auto max-w-3xl">
 
         <SectionHeading
-          eyebrow="Contact"
-          title="Let's build something"
-          subtitle="Feel free to send me a message."
+          eyebrow={t('contact.eyebrow')}
+          title={t('contact.title')}
+          subtitle={t('contact.subtitle')}
         />
 
         <RevealOnScroll className="glass rounded-2xl p-8">
@@ -74,7 +76,7 @@ function Contact() {
             <input
               type="text"
               name="name"
-              placeholder="Your Name"
+              placeholder={t('contact.name')}
               value={form.name}
               onChange={handleChange}
               required
@@ -84,7 +86,7 @@ function Contact() {
             <input
               type="email"
               name="email"
-              placeholder="Your Email"
+              placeholder={t('contact.email')}
               value={form.email}
               onChange={handleChange}
               required
@@ -94,7 +96,7 @@ function Contact() {
             <textarea
               rows="6"
               name="message"
-              placeholder="Your Message"
+              placeholder={t('contact.message')}
               value={form.message}
               onChange={handleChange}
               required
@@ -106,7 +108,7 @@ function Contact() {
               className="flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-electric to-violet px-6 py-3 text-white"
             >
               <Send size={18} />
-              Send Message
+              {t('contact.send')}
             </button>
 
           </form>
