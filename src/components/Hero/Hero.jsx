@@ -3,7 +3,7 @@ import { ArrowRight, FileDown } from 'lucide-react'
 import { SOCIAL_LINKS } from '../../data/social'
 import { useTypewriter } from '../../hooks/useTypewriter'
 import HeroBackground from './HeroBackground'
-import Gin from '../../assets/images/gin.jpg'
+import Profile from '../../assets/images/profile.jpg'
 import { useLanguage } from '../../context/LanguageContext'
 import Resume from "../../assets/resume/SUMPANHA.pdf"
 function Hero() {
@@ -40,7 +40,7 @@ function Hero() {
 
         {/* Profile Image */}
         <motion.img
-          src={Gin}
+          src={Profile}
           alt={t('hero.imageAlt')}
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
