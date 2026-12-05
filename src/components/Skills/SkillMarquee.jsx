@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { SKILL_ICONS } from './skillIcons'
 
 function SkillItem({ skill }) {
@@ -10,52 +9,46 @@ function SkillItem({ skill }) {
   return (
     <div className="group flex shrink-0 items-center gap-2.5 text-mist">
       <Icon
-        size={24}
-        style={technology.color === 'currentColor' ? undefined : { color: technology.color }}
+        size={22}
+        style={
+          technology.color === 'currentColor'
+            ? undefined
+            : { color: technology.color }
+        }
         aria-hidden="true"
       />
       <span className="font-mono text-xs text-mist-muted transition-colors duration-200 group-hover:text-mist">
         {skill}
       </span>
-      <span aria-hidden="true" className="ml-4 text-xs text-teal/50">
+      <span aria-hidden="true" className="ml-4 text-[10px] text-teal/50">
         ✦
       </span>
     </div>
   )
 }
 
-function SkillMarquee({ skills, direction = 'left', duration = 26 }) {
+function SkillMarquee({ skills }) {
   const repeatedSkills = [...skills, ...skills]
 
   return (
-    <div className="relative">
+    <div className="relative mt-8">
       <div className="h-px w-full bg-linear-to-r from-transparent via-teal/30 to-transparent" />
 
-      <div className="relative overflow-hidden py-5">
-        <motion.div
-          className="flex w-max items-center gap-8"
-          animate={{
-            x: direction === 'left' ? ['0%', '-50%'] : ['-50%', '0%'],
-          }}
-          transition={{
-            duration,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-        >
+      <div className="relative overflow-hidden py-4">
+        <div className="animate-marquee flex w-max items-center gap-7">
           {repeatedSkills.map((skill, index) => (
             <SkillItem key={`${skill}-${index}`} skill={skill} />
           ))}
-        </motion.div>
+        </div>
 
-        {/* Properly themed edge fades using --color-ink */}
+        {/* Theme-aware smooth edge fades */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-ink via-ink/80 to-transparent"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-linear-to-r from-ink via-ink/80 to-transparent"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-ink via-ink/80 to-transparent"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-linear-to-l from-ink via-ink/80 to-transparent"
         />
       </div>
 

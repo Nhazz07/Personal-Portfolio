@@ -12,9 +12,10 @@ function ThemeToggle({ className = '' }) {
       type="button"
       onClick={toggleTheme}
       aria-label={isDark ? t('accessibility.switchToLight') : t('accessibility.switchToDark')}
-      className={`relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border text-mist-muted transition-colors hover:border-border-strong hover:text-mist focus-visible:outline-2 focus-visible:outline-violet ${className}`}
+      title={isDark ? t('accessibility.switchToLight') : t('accessibility.switchToDark')}
+      className={`flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border text-mist-muted transition-colors hover:border-border-strong hover:text-mist focus-visible:outline-2 focus-visible:outline-violet ${className}`}
     >
-      {isDark ? <Sun size={18} /> : <Moon size={18} />}
+      {isDark ? <Sun size={17} /> : <Moon size={17} />}
     </button>
   )
 }

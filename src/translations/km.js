@@ -1,10 +1,10 @@
 const km = {
   nav: {
-    home: 'ទំព័រដើម',
-    about: 'អំពីខ្ញុំ',
+    location: 'ភ្នំពេញ',
     projects: 'គម្រោង',
     skills: 'ជំនាញ',
     experience: 'បទពិសោធន៍',
+    repos: 'Repos',
     contact: 'ទំនាក់ទំនង',
     talk: 'មកជជែកគ្នា',
   },
@@ -20,61 +20,44 @@ const km = {
     switchToLight: 'ប្តូរទៅរូបរាងភ្លឺ',
     switchToDark: 'ប្តូរទៅរូបរាងងងឹត',
     scrollToTop: 'ត្រឡប់ទៅខាងលើ',
+    closeModal: 'បិទផ្ទាំង',
+    downloadResume: 'ទាញយកប្រវត្តិរូប PDF',
   },
   hero: {
-    statusBadge: 'បើកចំហសម្រាប់ឱកាសហាត់ការ Backend វិស័យធនាគារ',
-    greeting: 'សួស្តី ខ្ញុំឈ្មោះ',
-    roles: [
-      'អ្នកអភិវឌ្ឍ Backend ជាមួយ Java និង Spring Boot',
-      'អ្នកអភិវឌ្ឍ Full-Stack',
-      'អ្នកអភិវឌ្ឍ React និង Tailwind CSS',
-      'វិស្វករដែលមានបំណងចូលវិស័យធនាគារ',
-    ],
-    description:
-      'និស្សិតវិស្វកម្មសូហ្វវែរនៅសាកលវិទ្យាល័យ Limkokwing ដែលបង្កើតប្រព័ន្ធ Backend API ដោយប្រើ Java, Spring Boot និង MySQL រួមជាមួយ Frontend ដោយ React ដើម្បីស្វែងរកឱកាសហាត់ការក្នុងវិស័យធនាគារ។',
-    resume: 'ទាញយកប្រវត្តិរូប',
-    viewProjects: 'មើលគម្រោង',
-    contactMe: 'ទាក់ទងខ្ញុំ',
+    status: 'អាចទទួលឱកាសហាត់ការ Backend វិស័យធនាគារ',
+    role: 'អ្នកអភិវឌ្ឍ Backend (Java & Spring Boot) · Full-Stack',
+    intro:
+      'និស្សិតវិស្វកម្មសូហ្វវែរឆ្នាំទី២ នៅសាកលវិទ្យាល័យ Limkokwing រាជធានីភ្នំពេញ។ ខ្ញុំបង្កើត REST API ដោយ Java, Spring Boot និង MySQL រួមទាំងគេហទំព័រ E-Commerce Full-Stack ដោយ React និងគ្រប់គ្រងហាង Anteiku Shop ក្រៅម៉ោងសិក្សា។',
+    resume: 'ប្រវត្តិរូប (PDF)',
+    downloadPdf: 'ទាញយក PDF',
+    openInNewTab: 'បើកក្នុងផ្ទាំងថ្មី',
+    resumeModalTitle: 'Sum Panha — ប្រវត្តិរូប (PDF)',
+    viewProjects: 'មើលស្នាដៃ',
     imageAlt: 'រូបភាពរបស់ Sum Panha',
-    cardSubtitle: 'វិស្វកម្មសូហ្វវែរ • សាកលវិទ្យាល័យ Limkokwing',
+    cardSubtitle: 'វិស្វកម្មសូហ្វវែរ · សាកលវិទ្យាល័យ Limkokwing',
     available: 'អាចទទួលការងារ',
-    codeStatus: '200 OK • Spring Boot 3 • MySQL',
-  },
-  about: {
-    eyebrow: 'អំពីខ្ញុំ',
-    title: 'ស្វែងយល់បន្តិចអំពីដំណើររបស់ខ្ញុំ',
-    subtitle: 'ផ្តោតលើ Backend មានជំនាញ Frontend និងចូលចិត្តស្វែងយល់ជានិច្ច។',
-    student: 'និស្សិតវិស្វកម្មសូហ្វវែរ',
-    paragraphs: [
-      'ខ្ញុំជានិស្សិតវិស្វកម្មសូហ្វវែរ ដែលចាប់ផ្តើមស្រឡាញ់ការសរសេរកូដតាមរយៈមូលដ្ឋាន Java និង C++។ ចាប់តាំងពីពេលនោះមក ខ្ញុំបានបង្កើតគម្រោងជាច្រើន ចាប់ពីកម្មវិធីធនាគារក្នុង Console រហូតដល់ Frontend ដោយប្រើ React។ បច្ចុប្បន្ន ខ្ញុំកំពុងផ្តោតលើការអភិវឌ្ឍ Backend ជាមួយ Java និង Spring Boot ដោយមានគោលដៅចូលធ្វើការក្នុងវិស័យធនាគារ។',
-      'ក្រៅពីការសិក្សា ខ្ញុំក៏គ្រប់គ្រង Anteiku Shop ដែលជាអាជីវកម្មលក់ផលិតផល Anime នៅកម្ពុជា។ បទពិសោធន៍នេះបានបង្រៀនខ្ញុំអំពីការគ្រប់គ្រងប្រតិបត្តិការ ស្តុកទំនិញ និងការកសាងទំនុកចិត្តជាមួយអតិថិជន។',
-    ],
-    viewJourney: 'មើលបទពិសោធន៍របស់ខ្ញុំ',
-    cards: [
-      {
-        title: 'សាកលវិទ្យាល័យ',
-        text: 'បរិញ្ញាបត្រវិស្វកម្មសូហ្វវែរនៅសាកលវិទ្យាល័យ Limkokwing ប្រទេសកម្ពុជា (2024–2028)។',
-      },
-      {
-        title: 'គោលដៅបច្ចុប្បន្ន',
-        text: 'ស្វែងរកឱកាសហាត់ការផ្នែក Backend ក្នុងវិស័យធនាគារ ដោយធ្វើការជាមួយ Java និង Spring Boot។',
-      },
-      {
-        title: 'ដំណើរសិក្សា',
-        text: 'ចាប់ផ្តើមពីមូលដ្ឋាន Java និង C++ បន្តទៅការអភិវឌ្ឍ Web ជាមួយ React ហើយបច្ចុប្បន្នកំពុងពង្រឹង Spring Boot និងការរចនា Database។',
-      },
-      {
-        title: 'គោលដៅបន្ត',
-        text: 'ពង្រឹងសុវត្ថិភាព REST API ការបង្កើនប្រសិទ្ធភាព PostgreSQL/MySQL ការប្រើប្រាស់ Docker និងស្ថាបត្យកម្មប្រព័ន្ធស្អាត។',
-      },
+    copy: 'ចម្លង',
+    copied: 'បានចម្លង',
+    facts: [
+      { label: 'សាកលវិទ្យាល័យ', value: 'Limkokwing (2024–2028)' },
+      { label: 'គោលដៅ', value: 'ហាត់ការ Backend ធនាគារ' },
+      { label: 'អាជីវកម្ម', value: 'ស្ថាបនិក Anteiku Shop' },
+      { label: 'ទីតាំង', value: 'ភ្នំពេញ, កម្ពុជា' },
     ],
   },
   projects: {
-    eyebrow: 'គម្រោង',
-    title: 'ស្នាដៃសំខាន់ៗ',
-    subtitle: 'ប្រព័ន្ធ Backend, Database និងកម្មវិធី Web Full-Stack ពីគម្រោងសិក្សា និងការអភិវឌ្ឍផ្ទាល់ខ្លួន។',
-    code: 'GitHub',
-    liveDemo: 'មើលផ្ទាល់',
+    eyebrow: 'ស្នាដៃសំខាន់ៗ',
+    title: 'គម្រោងដែលបានបង្កើត',
+    subtitle: 'ប្រព័ន្ធ Backend API គេហទំព័រ E-Commerce Full-Stack និង Database — ចុចលើកាតណាមួយដើម្បីមើលស្ថាបត្យកម្ម។',
+    code: 'កូដ',
+    liveDemo: 'ផ្ទាល់',
+    apiDocs: 'ឯកសារ API',
+    architecture: 'ស្ថាបត្យកម្ម',
+    details: 'ព័ត៌មានលម្អិត',
+    schema: 'Schema',
+    modalArchitecture: 'ស្ថាបត្យកម្មប្រព័ន្ធ',
+    modalEndpoints: 'Endpoints និង Schema សំខាន់ៗ',
+    modalHighlights: 'កំណត់ចំណាំវិស្វកម្ម',
     viewGithub: 'គណនី GitHub',
     privateRepo: 'គម្រោងសិក្សា / ផ្ទាល់ខ្លួន',
     previewAlt: 'រូបភាពមើលជាមុននៃគម្រោង',
@@ -85,47 +68,78 @@ const km = {
       frontend: 'Frontend',
     },
     statuses: {
-      live: 'ដំណើរការផ្ទាល់',
+      live: 'ផ្ទាល់',
       backend: 'Backend',
-      inProgress: 'កំពុងអភិវឌ្ឍ',
+      fullstack: 'Full Stack',
+      inProgress: 'កំពុងធ្វើ',
     },
     items: {
       'bank-system': {
         title: 'ប្រព័ន្ធគ្រប់គ្រងធនាគារ',
         description:
-          'កម្មវិធី Java ដែលអនុវត្តប្រតិបត្តិការស្នូលរបស់ធនាគារ ដូចជា បង្កើតគណនី ដាក់ប្រាក់ ដកប្រាក់ ផ្ទេរប្រាក់ និងប្រវត្តិប្រតិបត្តិការ ដើម្បីជាមូលដ្ឋានសម្រាប់សេវាកម្ម Spring Boot។',
+          'ប្រព័ន្ធគណនីធនាគារ ដាក់ប្រាក់ ផ្ទេរប្រាក់ និងកំណត់ត្រាប្រតិបត្តិការដោយ Java សម្រាប់ជាមូលដ្ឋានសេវាកម្ម Spring Boot។',
+        highlights: [
+          'ផ្ទៀងផ្ទាត់សមតុល្យ និងការផ្ទេរប្រាក់តាមគោលការណ៍ ACID',
+          'រក្សាកំណត់ត្រាប្រតិបត្តិការដាក់ និងដកប្រាក់សម្រាប់ត្រួតពិនិត្យ',
+          'រចនាស្រទាប់ OOP Service ស្អាតសម្រាប់ពង្រីកជា Spring Boot REST API',
+        ],
+      },
+      'ecommerce-store': {
+        title: 'គេហទំព័រ E-Commerce Full-Stack',
+        description:
+          'ហាងអនឡាញពេញលេញ មានការស្វែងរកទំនិញ កន្ត្រកទំនិញ ការចូលគណនី និងដំណើរការបញ្ជាទិញ។',
+        highlights: [
+          'ប្រព័ន្ធពេញលេញភ្ជាប់ផ្ទាំងហាង Responsive ទៅកាន់ Relational Database',
+          'ប្រព័ន្ធគណនី កន្ត្រកទំនិញ និងដំណើរការបញ្ជាទិញច្បាស់លាស់',
+          'REST API សម្រាប់ផលិតផល ស្តុក និងការបញ្ជាទិញជាមួយការគ្រប់គ្រងកំហុស',
+        ],
       },
       reiatsu: {
         title: 'Reiatsu',
         description:
-          'គេហទំព័រស្វែងរក Anime ដែលទាញទិន្នន័យផ្ទាល់ពី Jikan API មានមុខងារស្វែងរករហ័ស តម្រងប្រភេទ និងកាតាឡុករឿង និងតួអង្គដែលដំណើរការល្អលើគ្រប់អេក្រង់។',
-      },
-      'anteiku-dashboard': {
-        title: 'ផ្ទាំងគ្រប់គ្រង Anteiku Shop',
-        description:
-          'ផ្ទាំងគ្រប់គ្រងសម្រាប់អាជីវកម្មផលិតផល Anime របស់ខ្ញុំ ដើម្បីគ្រប់គ្រងស្តុក ការបញ្ជាទិញ និងផលិតផលនាំចូលពី 1688.com សម្រាប់ទីផ្សារកម្ពុជា។',
+          'គេហទំព័រកាតាឡុក Anime ទាញទិន្នន័យផ្ទាល់ពី Jikan REST API មានការស្វែងរក និងតម្រងប្រភេទរឿង។',
+        highlights: [
+          'ភ្ជាប់ Jikan v4 REST API ផ្ទាល់ ជាមួយការស្វែងរករហ័ស',
+          'ផ្ទាំងកាតបង្ហាញព័ត៌មានរឿង ពិន្ទុ និងតួអង្គ Responsive',
+          'ដាក់ដំណើរការផ្ទាល់លើ Vercel ជាមួយល្បឿនលឿន',
+        ],
       },
       'hotel-db': {
         title: 'Database កក់បន្ទប់សណ្ឋាគារ',
         description:
-          'ការរចនា Schema MySQL ដែលមានរចនាសម្ព័ន្ធត្រឹមត្រូវ និងម៉ូឌុល Java សម្រាប់គ្រប់គ្រងបន្ទប់ ទិន្នន័យភ្ញៀវ និងការកក់បន្ទប់ដោយមានទំនាក់ទំនង Foreign Key ច្បាស់លាស់។',
+          'ការរចនា Schema MySQL តាមស្តង់ដារ 3NF និងម៉ូឌុល Java សម្រាប់គ្រប់គ្រងភ្ញៀវ បន្ទប់ និងការកក់។',
+        highlights: [
+          'តារាងតាមស្តង់ដារ 3NF កាត់បន្ថយទិន្នន័យស្ទួន',
+          'កំណត់ Primary/Foreign Key តឹងរ៉ឹងរវាងភ្ញៀវ បន្ទប់ និងការកក់',
+          'SQL Queries ការពារការកក់បន្ទប់ជាន់ថ្ងៃគ្នា',
+        ],
+      },
+      'anteiku-dashboard': {
+        title: 'ផ្ទាំងគ្រប់គ្រង Anteiku Shop',
+        description:
+          'ឧបករណ៍គ្រប់គ្រងស្តុក ការបញ្ជាទិញ និងផលិតផលនាំចូលពី 1688.com សម្រាប់ហាង Anime របស់ខ្ញុំ។',
+        highlights: [
+          'ពិនិត្យស្ថានភាពការបញ្ជាទិញ និងចំនួនស្តុកនៅកន្លែងតែមួយ',
+          'សម្រួលដំណើរការនាំចូលពី 1688.com និងការកំណត់តម្លៃក្នុងស្រុក',
+          'បង្កើតដោយ React Component ដែលងាយភ្ជាប់ទៅ Backend API',
+        ],
       },
       'student-system': {
-        title: 'Frontend ប្រព័ន្ធគ្រប់គ្រងនិស្សិត',
+        title: 'ផ្ទាំងគ្រប់គ្រងនិស្សិត',
         description:
-          'ផ្ទាំងគ្រប់គ្រង React សម្រាប់គ្រប់គ្រងប្រវត្តិនិស្សិត ការចុះឈ្មោះមុខវិជ្ជា វត្តមាន និងការស្វែងរកកំណត់ត្រាសិក្សាបានយ៉ាងងាយស្រួល។',
-      },
-      portfolio: {
-        title: 'Portfolio ផ្ទាល់ខ្លួន',
-        description:
-          'គេហទំព័រនេះ — Portfolio ពីរភាសា (អង់គ្លេស/ខ្មែរ) ដែលគាំទ្ររូបរាងងងឹត និងភ្លឺ បង្កើតដោយ React, Vite, Tailwind CSS និង Framer Motion។',
+          'Interface ដោយ React សម្រាប់គ្រប់គ្រងប្រវត្តិនិស្សិត ការចុះឈ្មោះមុខវិជ្ជា និងស្វែងរកកំណត់ត្រាសិក្សា។',
+        highlights: [
+          'បញ្ជីនិស្សិតដែលអាចស្វែងរក និងចម្រោះស្ថានភាពបានភ្លាមៗ',
+          'តារាង និងទម្រង់បញ្ចូលទិន្នន័យដោយ Tailwind CSS',
+          'រចនាស្រទាប់ API Client ត្រៀមភ្ជាប់ជាមួយ Spring Boot Backend',
+        ],
       },
     },
   },
   skills: {
-    eyebrow: 'ជំនាញ',
-    title: 'ឧបករណ៍ដែលខ្ញុំប្រើសម្រាប់បង្កើតកម្មវិធី',
-    subtitle: 'រៀបចំតាមផ្នែក ដើម្បីងាយស្រួលពិនិត្យមើលជំនាញ Backend, Frontend និងឧបករណ៍អភិវឌ្ឍរបស់ខ្ញុំ។',
+    eyebrow: 'បច្ចេកវិទ្យា',
+    title: 'ឧបករណ៍ដែលខ្ញុំប្រើ',
+    subtitle: 'រៀបចំតាមផ្នែក ដើម្បីងាយស្រួលមើលជំនាញ Backend, Database, Frontend និង DevOps របស់ខ្ញុំ។',
     categories: {
       backend: 'Backend និង Database',
       frontend: 'Frontend',
@@ -134,115 +148,67 @@ const km = {
     },
   },
   experience: {
-    eyebrow: 'បទពិសោធន៍',
-    title: 'អ្វីដែលខ្ញុំកំពុងធ្វើ',
-    subtitle: 'ការអនុវត្តផ្នែក Backend ការគ្រប់គ្រងអាជីវកម្ម និងគម្រោងវិស្វកម្មសូហ្វវែរនៅសាកលវិទ្យាល័យ។',
-    items: {
-      backend: {
-        role: 'អ្នកអភិវឌ្ឍ Backend',
-        org: 'គម្រោង Java និង Spring Boot',
+    eyebrow: 'បទពិសោធន៍ និងការសិក្សា',
+    openFor: 'អាចទទួលយក',
+    viewProjects: 'មើលគម្រោងដែលពាក់ព័ន្ធ',
+    availability: ['ហាត់ការ Backend', 'អ្នកអភិវឌ្ឍ Junior', 'Freelance'],
+    rows: [
+      {
         period: '2026 — បច្ចុប្បន្ន',
-        description:
-          'បង្កើតសេវាកម្ម Backend ដោយប្រើ Java និង Spring Boot ដោយផ្តោតលើការរចនា RESTful API ការភ្ជាប់ MySQL/PostgreSQL ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ និងស្ថាបត្យកម្មស្អាត។',
+        title: 'អ្នកអភិវឌ្ឍ Backend',
+        subtitle: 'Java & Spring Boot REST API, MySQL/PostgreSQL, ការផ្ទៀងផ្ទាត់គណនី និងស្ថាបត្យកម្មស្អាត',
+        projectCategory: 'backend',
       },
-      anteiku: {
-        role: 'ស្ថាបនិក និងគ្រប់គ្រងប្រតិបត្តិការ',
-        org: 'Anteiku Shop (អាជីវកម្ម E-Commerce)',
+      {
         period: '2024 — បច្ចុប្បន្ន',
-        description:
-          'គ្រប់គ្រងហាងលក់ផលិតផល Anime នៅកម្ពុជា — ការបញ្ជាទិញពី 1688.com តាមដានការបញ្ជាទិញ កំណត់តម្លៃ ថែទាំអតិថិជន និងបង្កើតឧបករណ៍ React ផ្ទាល់ខ្លួនសម្រាប់គ្រប់គ្រងស្តុក។',
-      },
-      fullstack: {
-        role: 'អ្នកអភិវឌ្ឍ Full-Stack និងគម្រោងសិក្សា',
-        org: 'សាកលវិទ្យាល័យ Limkokwing និងគម្រោងផ្ទាល់ខ្លួន',
-        period: '2024 — បច្ចុប្បន្ន',
-        description:
-          'អនុវត្ត OOP រចនាសម្ព័ន្ធទិន្នន័យ ការរចនា Relational Database និងការអភិវឌ្ឍ React លើគម្រោងសាកលវិទ្យាល័យ និងកម្មវិធី Web ជាក់ស្តែង។',
-      },
-    },
-    openToOpportunities: 'បើកចំហសម្រាប់ឱកាសការងារ',
-    currentlyAvailable: 'បច្ចុប្បន្នអាចទទួលយក',
-    availability: ['ហាត់ការផ្នែក Backend', 'អ្នកអភិវឌ្ឍកម្រិត Junior', 'គម្រោង Freelance'],
-  },
-  education: {
-    eyebrow: 'ការសិក្សា',
-    title: 'ប្រវត្តិសិក្សា',
-    subtitle: 'មូលដ្ឋានវិទ្យាសាស្ត្រកុំព្យូទ័រដែលជួយជំរុញការងារវិស្វកម្មរបស់ខ្ញុំ។',
-    items: {
-      bachelor: {
-        degree: 'បរិញ្ញាបត្រវិស្វកម្មសូហ្វវែរ',
-        description:
-          'សិក្សាអំពីមូលដ្ឋាន OOP រចនាសម្ព័ន្ធទិន្នន័យ គណិតវិទ្យាដាច់ខាត Relational Database និងការអភិវឌ្ឍ Web Full-Stack ដោយផ្តោតសំខាន់លើប្រព័ន្ធ Backend។',
-      },
-      highschool: {
-        degree: 'សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ (Bac II — និទ្ទេស B)',
-        description:
-          'បានបញ្ចប់ការប្រឡងថ្នាក់ជាតិ Bac II ដោយទទួលបាននិទ្ទេស B ដែលជាមូលដ្ឋានវិន័យ និងគណិតវិទ្យារឹងមាំសម្រាប់វិស្វកម្មសូហ្វវែរ។',
-      },
-    },
-  },
-  services: {
-    eyebrow: 'សេវាកម្ម',
-    title: 'អ្វីដែលខ្ញុំអាចជួយបាន',
-    subtitle: 'បម្លែងគំនិតទៅជាសូហ្វវែរដែលអាចទុកចិត្តបាន ងាយថែទាំ និងងាយស្រួលប្រើ។',
-    relatedProjects: 'មើលគម្រោងដែលពាក់ព័ន្ធ',
-    alwaysLearning: 'រៀនសូត្រជានិច្ច',
-    statementTitle: 'បង្កើតថ្ងៃនេះ អភិវឌ្ឍឱ្យកាន់តែប្រសើរថ្ងៃស្អែក។',
-    statement:
-      'គោលដៅរបស់ខ្ញុំមិនមែនគ្រាន់តែសរសេរកូដនោះទេ។ ខ្ញុំចង់យល់ពីរបៀបដែលប្រព័ន្ធដំណើរការ បង្កើតវាឱ្យបានត្រឹមត្រូវ និងបន្តអភិវឌ្ឍខ្លួនឯង។',
-    items: [
-      {
-        title: 'ការអភិវឌ្ឍ Backend',
-        description: 'បង្កើតសេវាកម្ម REST ដោយ Java និង Spring Boot ជាមួយស្ថាបត្យកម្មច្បាស់លាស់ និងងាយថែទាំ។',
+        title: 'ស្ថាបនិក, Anteiku Shop',
+        subtitle: 'ប្រតិបត្តិការ E-Commerce នាំចូលពី 1688.com ដឹកជញ្ជូន និងឧបករណ៍ React',
+        projectCategory: 'fullstack',
       },
       {
-        title: 'ការអភិវឌ្ឍ Frontend',
-        description: 'បង្កើត Interface ស្អាត និង Responsive ដោយប្រើ React និង Tailwind CSS។',
+        period: '2024 — 2028',
+        title: 'បរិញ្ញាបត្រវិស្វកម្មសូហ្វវែរ',
+        subtitle: 'សាកលវិទ្យាល័យ Limkokwing, ភ្នំពេញ — OOP, Data Structures & Databases',
+        projectCategory: 'all',
       },
       {
-        title: 'ការរចនា Database',
-        description: 'រៀបចំ Schema MySQL និង PostgreSQL ដែលមានរចនាសម្ព័ន្ធល្អ និងសមស្របនឹងការប្រើប្រាស់ជាក់ស្តែង។',
-      },
-      {
-        title: 'ការភ្ជាប់ REST API',
-        description: 'ភ្ជាប់ Frontend ទៅកាន់ API ភាគីទីបី ឬ API ផ្ទាល់ខ្លួន ជាមួយការគ្រប់គ្រងស្ថានភាពទាញយក និងកំហុសត្រឹមត្រូវ។',
-      },
-      {
-        title: 'គេហទំព័រ Responsive',
-        description: 'រៀបចំ Layout ផ្តោតលើ Mobile ដែលគាំទ្ររូបរាងងងឹត/ភ្លឺ និងដំណើរការល្អលើគ្រប់អេក្រង់។',
-      },
-      {
-        title: 'ការថែទាំ និងកែលម្អកូដ',
-        description: 'កែបញ្ហា បង្កើនល្បឿន និងបន្ថែមមុខងារថ្មីៗសម្រាប់ Codebase ដែលមានស្រាប់។',
+        period: '2023 — 2024',
+        title: 'សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ (Bac II — និទ្ទេស B)',
+        subtitle: 'សាលា Krou Yeung',
+        projectCategory: null,
       },
     ],
   },
-  statistics: ['គម្រោងសំខាន់ៗ', 'បច្ចេកវិទ្យា និងឧបករណ៍', 'Repository នៅ GitHub', 'ឆ្នាំនៃការសរសេរកូដ'],
-  testimonials: {
-    eyebrow: 'មតិយោបល់',
-    title: 'អ្វីដែលអ្នកដទៃនិយាយ',
-    subtitle: 'មតិយោបល់ពីអ្នកណែនាំ និងអ្នកសហការ។',
-    items: [],
+  repos: {
+    eyebrow: 'សកម្មភាព និង GitHub Repos',
+    viewAll: 'មើលទាំងអស់',
+    updated: 'កែប្រែ',
+    emptyDesc: 'កូដប្រភពនៅលើ GitHub',
+    active: 'សកម្ម',
+    contributions: 'ការរួមចំណែកក្នុងឆ្នាំចុងក្រោយ',
+    recentGraph: 'ក្រាហ្វសកម្មភាពថ្មីៗ',
   },
   contact: {
     eyebrow: 'ទំនាក់ទំនង',
-    title: 'តោះបង្កើតអ្វីមួយជាមួយគ្នា',
-    subtitle: 'កំពុងស្វែងរកនិស្សិតហាត់ការ Backend ឬអ្នកសហការ? សូមផ្ញើសារមកខ្ញុំបានគ្រប់ពេល។',
+    title: 'មកជជែកគ្នា',
+    note:
+      'កំពុងស្វែងរកនិស្សិតហាត់ការ Java & Spring Boot ឬ Full-Stack នៅភ្នំពេញ? សូមផ្ញើអ៊ីមែលផ្ទាល់ ឬផ្ញើសារទីនេះ — ខ្ញុំឆ្លើយតបរហ័ស។',
     nameLabel: 'ឈ្មោះ',
     emailLabel: 'អ៊ីមែល',
     messageLabel: 'សារ',
     name: 'ឈ្មោះរបស់អ្នក',
-    email: 'you@example.com',
-    message: 'ប្រាប់ខ្ញុំអំពីឱកាសហាត់ការ ការងារ ឬគម្រោង...',
+    email: 'you@company.com',
+    message: 'ព័ត៌មានអំពីតួនាទី ការហាត់ការ ឬគម្រោង...',
     send: 'ផ្ញើសារ',
     sending: 'កំពុងផ្ញើ...',
     success: 'ផ្ញើសារបានជោគជ័យ! អរគុណសម្រាប់ការទាក់ទង — ខ្ញុំនឹងឆ្លើយតបវិញឆាប់ៗ។',
-    error: 'មិនអាចផ្ញើសារបានទេ។ សូមព្យាយាមម្តងទៀត ឬផ្ញើអ៊ីមែលមកខ្ញុំផ្ទាល់។',
-    directEmail: 'ឬទាក់ទងមកខ្ញុំផ្ទាល់',
+    error: 'មិនអាចផ្ញើសារបានទេ។ សូមផ្ញើអ៊ីមែលមក sumpanha1460@gmail.com ផ្ទាល់។',
+    copy: 'ចម្លង',
+    copied: 'បានចម្លង!',
   },
   footer: {
-    description: 'និស្សិតវិស្វកម្មសូហ្វវែរ ដែលបង្កើតប្រព័ន្ធ Backend ជាមួយ Java & Spring Boot និងកម្មវិធី React។',
-    builtWith: 'បង្កើតដោយ React, Vite និង Tailwind CSS។',
+    description: 'និស្សិតវិស្វកម្មសូហ្វវែរ បង្កើតប្រព័ន្ធ Backend ដោយ Java & Spring Boot និងកម្មវិធី Full-Stack។',
+    builtWith: 'ភ្នំពេញ, កម្ពុជា។',
   },
 }
 

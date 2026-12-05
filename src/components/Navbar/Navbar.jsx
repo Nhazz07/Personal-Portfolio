@@ -10,22 +10,18 @@ function Navbar() {
   const { t } = useLanguage()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
+  const [activeSection, setActiveSection] = useState('work')
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 24)
+    const handleScroll = () => setIsScrolled(window.scrollY > 20)
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Track active section in viewport
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((l) => l.href.slice(1))
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean)
-
+    const ids = NAV_LINKS.map((l) => l.href.slice(1))
+    const elements = ids.map((id) => document.getElementById(id)).filter(Boolean)
     if (!elements.length) return
 
     const observer = new IntersectionObserver(
@@ -37,14 +33,13 @@ function Navbar() {
           setActiveSection(visible[0].target.id)
         }
       },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.25, 0.5] }
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.3] }
     )
 
     elements.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [])
 
-  // Lock body scroll and listen for Escape while mobile menu is open
   useEffect(() => {
     if (!isMobileOpen) return
     document.body.style.overflow = 'hidden'
@@ -63,25 +58,29 @@ function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'py-3' : 'py-5'
+        isScrolled ? 'py-2.5' : 'py-4'
       }`}
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-5xl px-6">
         <nav
           aria-label="Primary navigation"
-          className={`flex items-center justify-between rounded-2xl px-4 py-3 transition-all duration-300 ${
-            isScrolled ? 'glass-strong shadow-[0_8px_30px_rgba(0,0,0,0.22)]' : ''
+          className={`flex items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 ${
+            isScrolled
+              ? 'glass-strong shadow-[0_8px_30px_rgba(0,0,0,0.22)]'
+              : 'border border-transparent'
           }`}
         >
-          <a
-            href="#home"
-            className="font-display text-lg font-bold tracking-tight text-mist"
-          >
-            Sum Panha<span className="text-gradient">.</span>
+          <a href="#top" className="flex items-baseline gap-2">
+            <span className="font-display text-lg font-bold tracking-tight text-mist">
+              Sum Panha<span className="text-gradient">.</span>
+            </span>
+            <span className="hidden font-mono text-[11px] text-mist-faint sm:inline">
+              / {t('nav.location')}
+            </span>
           </a>
 
           {/* Desktop links */}
-          <ul className="hidden items-center gap-7 md:flex">
+          <ul className="hidden items-center gap-6 md:flex">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.href.slice(1)
               return (
@@ -102,12 +101,12 @@ function Navbar() {
             })}
           </ul>
 
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden items-center gap-2.5 md:flex">
             <LanguageSwitcher />
             <ThemeToggle />
             <a
               href="#contact"
-              className="rounded-full bg-linear-to-r from-electric to-violet px-5 py-2 text-sm font-medium text-white shadow-[0_6px_20px_rgba(79,107,255,0.28)] transition-transform hover:scale-[1.03]"
+              className="rounded-full bg-linear-to-r from-electric to-violet px-4 py-2 text-xs font-medium text-white shadow-[0_6px_18px_rgba(79,107,255,0.28)] transition-transform hover:scale-[1.02]"
             >
               {t('nav.talk')}
             </a>
@@ -124,23 +123,23 @@ function Navbar() {
               aria-expanded={isMobileOpen}
               className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border text-mist"
             >
-              {isMobileOpen ? <X size={18} /> : <Menu size={18} />}
+              {isMobileOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
           </div>
         </nav>
       </div>
 
-      {/* Mobile menu — high-opacity surface so Hero never bleeds behind links */}
+      {/* High-opacity mobile drawer */}
       <AnimatePresence>
         {isMobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="glass-strong mx-6 mt-3 rounded-2xl px-6 py-6 shadow-2xl md:hidden"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="glass-strong mx-6 mt-2.5 rounded-2xl px-5 py-5 shadow-2xl md:hidden"
           >
-            <ul className="flex flex-col gap-4">
+            <ul className="flex flex-col gap-2">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.href.slice(1)
                 return (
@@ -148,7 +147,7 @@ function Navbar() {
                     <a
                       href={link.href}
                       onClick={closeMobile}
-                      className={`block rounded-xl px-3 py-2 text-base font-medium transition-colors ${
+                      className={`block rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
                         isActive
                           ? 'bg-violet/15 text-mist'
                           : 'text-mist-muted hover:bg-border hover:text-mist'
@@ -163,7 +162,7 @@ function Navbar() {
             <a
               href="#contact"
               onClick={closeMobile}
-              className="mt-5 block rounded-full bg-linear-to-r from-electric to-violet px-5 py-2.5 text-center text-sm font-medium text-white shadow-[0_6px_20px_rgba(79,107,255,0.28)]"
+              className="mt-4 block rounded-full bg-linear-to-r from-electric to-violet px-5 py-2.5 text-center text-sm font-medium text-white"
             >
               {t('nav.talk')}
             </a>

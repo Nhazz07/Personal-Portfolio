@@ -1,8 +1,6 @@
-import SectionHeading from '../UI/SectionHeading'
-import RevealOnScroll from '../UI/RevealOnScroll'
-import SkillMarquee from './SkillMarquee'
-import { SKILL_ICONS } from './skillIcons'
 import { SKILL_GROUPS } from '../../data/skills'
+import { SKILL_ICONS } from './skillIcons'
+import SkillMarquee from './SkillMarquee'
 import { useLanguage } from '../../hooks/useLanguage'
 
 function Skills() {
@@ -10,24 +8,29 @@ function Skills() {
   const allSkills = SKILL_GROUPS.flatMap((group) => group.skills)
 
   return (
-    <section id="skills" className="overflow-hidden px-6 py-24 sm:py-28">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow={t('skills.eyebrow')}
-          title={t('skills.title')}
-          subtitle={t('skills.subtitle')}
-        />
+    <section id="skills" className="scroll-mt-20 overflow-hidden px-6 py-14 sm:py-16">
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-8">
+          <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-teal">
+            {t('skills.eyebrow')}
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-mist sm:text-3xl">
+            {t('skills.title')}
+          </h2>
+          <p className="mt-1.5 max-w-xl text-sm text-mist-muted">
+            {t('skills.subtitle')}
+          </p>
+        </div>
 
-        {/* Categorized scannable grid for quick recruiter review */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {SKILL_GROUPS.map((group, groupIndex) => (
-            <RevealOnScroll
+        {/* Clean 2x2 Categorized Icon Cards */}
+        <div className="grid gap-5 md:grid-cols-2">
+          {SKILL_GROUPS.map((group) => (
+            <div
               key={group.key}
-              delay={groupIndex * 0.06}
-              className="glass rounded-2xl p-6 transition-colors hover:border-violet/30"
+              className="glass rounded-2xl p-5 transition-colors hover:border-violet/35"
             >
               <div className="mb-4 flex items-center justify-between">
-                <h3 className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-teal">
+                <h3 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-teal">
                   {t(`skills.categories.${group.key}`)}
                 </h3>
                 <span className="font-mono text-[11px] text-mist-faint">
@@ -35,7 +38,7 @@ function Skills() {
                 </span>
               </div>
 
-              <div className="flex flex-wrap gap-2.5">
+              <div className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => {
                   const tech = SKILL_ICONS[skill]
                   const Icon = tech?.icon
@@ -43,11 +46,11 @@ function Skills() {
                   return (
                     <span
                       key={skill}
-                      className="inline-flex items-center gap-2 rounded-xl border border-border bg-ink-soft/60 px-3 py-2 text-xs font-medium text-mist transition-all duration-200 hover:-translate-y-0.5 hover:border-violet/40"
+                      className="inline-flex items-center gap-2 rounded-xl border border-border bg-ink-soft/70 px-3 py-1.5 text-xs font-medium text-mist transition-colors hover:border-violet/45"
                     >
                       {Icon && (
                         <Icon
-                          size={16}
+                          size={15}
                           style={
                             tech.color === 'currentColor'
                               ? undefined
@@ -61,14 +64,12 @@ function Skills() {
                   )
                 })}
               </div>
-            </RevealOnScroll>
+            </div>
           ))}
         </div>
 
-        {/* Subtle continuous strip below with fixed ink edge fades */}
-        <div className="mt-10">
-          <SkillMarquee skills={allSkills} direction="left" duration={28} />
-        </div>
+        {/* Running Languages & Tools Strip (pauses smoothly on hover) */}
+        <SkillMarquee skills={allSkills} />
       </div>
     </section>
   )

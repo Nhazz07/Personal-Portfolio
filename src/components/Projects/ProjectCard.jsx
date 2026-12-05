@@ -1,109 +1,124 @@
-import { ExternalLink, Lock } from 'lucide-react'
-import { FaGithub } from 'react-icons/fa'
-import RevealOnScroll from '../UI/RevealOnScroll'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import ProjectVisual from './ProjectVisual'
 import { useLanguage } from '../../hooks/useLanguage'
 
 const STATUS_STYLES = {
-  live: 'border-teal/30 bg-teal/10 text-teal',
+  live: 'border-accent/30 bg-accent/10 text-accent',
   backend: 'border-electric/30 bg-electric/10 text-electric',
-  inProgress: 'border-violet/30 bg-violet/10 text-violet',
+  fullstack: 'border-violet/35 bg-violet/15 text-violet',
+  inProgress: 'border-border-strong bg-ink-soft text-mist-faint',
 }
 
 function ProjectCard({
   title,
   description,
+  year,
+  status,
   tech,
   github,
   demo,
   image,
   visual,
-  status,
-  delay,
+  detailLabelKey,
+  onOpenDetails,
 }) {
   const { t } = useLanguage()
-  const hasLinks = Boolean(github || demo)
 
   return (
-    <RevealOnScroll
-      delay={delay}
-      className="group glass flex h-full flex-col rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-violet/35 hover:shadow-[0_12px_36px_rgba(79,107,255,0.12)]"
-    >
-      {/* Visual thumbnail or custom architecture/UI preview */}
-      <div className="relative mb-4 h-40 overflow-hidden rounded-xl border border-border">
+    <article className="group glass flex h-full flex-col rounded-2xl p-4 transition-all duration-200 hover:border-violet/40 hover:shadow-[0_12px_32px_rgba(79,107,255,0.1)]">
+      {/* Clickable visual preview */}
+      <button
+        type="button"
+        onClick={onOpenDetails}
+        aria-label={`${title} — ${t(`projects.${detailLabelKey || 'details'}`)}`}
+        className="relative mb-4 block h-36 w-full cursor-pointer overflow-hidden rounded-xl border border-border text-left focus-visible:outline-2 focus-visible:outline-violet"
+      >
         <ProjectVisual
           visual={visual}
           image={image}
           alt={`${title} ${t('projects.previewAlt')}`}
         />
-      </div>
+      </button>
 
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="font-display text-lg font-semibold leading-snug text-mist">
+      {/* Title + Status */}
+      <div className="flex items-start justify-between gap-2.5">
+        <h3 className="font-display text-base font-semibold leading-snug text-mist">
           {title}
         </h3>
 
-        {status && (
-          <span
-            className={`mt-0.5 shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${
-              STATUS_STYLES[status] || STATUS_STYLES.backend
-            }`}
-          >
-            {t(`projects.statuses.${status}`)}
-          </span>
-        )}
+        <div className="flex shrink-0 items-center gap-1.5">
+          <span className="font-mono text-[11px] text-mist-faint">{year}</span>
+          {status && (
+            <span
+              className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium ${
+                STATUS_STYLES[status] || STATUS_STYLES.backend
+              }`}
+            >
+              {t(`projects.statuses.${status}`)}
+            </span>
+          )}
+        </div>
       </div>
 
+      {/* Description */}
       <p className="mt-2 flex-1 text-sm leading-relaxed text-mist-muted">
         {description}
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      {/* Stack Pills */}
+      <div className="mt-3.5 flex flex-wrap gap-1.5">
         {tech.map((item) => (
           <span
             key={item}
-            className="rounded-full border border-border bg-ink-soft/60 px-2.5 py-1 font-mono text-[11px] text-mist-muted"
+            className="rounded-full border border-border bg-ink-soft/60 px-2.5 py-0.5 font-mono text-[11px] text-mist-muted"
           >
             {item}
           </span>
         ))}
       </div>
 
-      <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-        {hasLinks ? (
-          <div className="flex items-center gap-4">
-            {github && (
-              <a
-                href={github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-mist-muted transition-colors hover:text-mist"
-              >
-                <FaGithub size={14} aria-hidden="true" />
-                {demo ? t('projects.code') : t('projects.viewGithub')}
-              </a>
-            )}
+      {/* Clean Editorial Footer Links */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3.5 text-xs font-medium">
+        <div className="flex items-center gap-3">
+          {demo && (
+            <a
+              href={demo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-0.5 text-teal transition-opacity hover:opacity-80"
+            >
+              <span>{t('projects.liveDemo')}</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          )}
 
-            {demo && (
-              <a
-                href={demo}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-violet transition-colors hover:text-electric"
-              >
-                <ExternalLink size={13} aria-hidden="true" />
-                {t('projects.liveDemo')}
-              </a>
-            )}
-          </div>
-        ) : (
-          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-mist-faint">
-            <Lock size={12} aria-hidden="true" />
-            {t('projects.privateRepo')}
-          </span>
-        )}
+          {github ? (
+            <a
+              href={github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-0.5 text-mist-muted transition-colors hover:text-mist"
+            >
+              <span>{t('projects.code')}</span>
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="font-mono text-[11px] font-normal text-mist-faint">
+              {t('projects.privateRepo')}
+            </span>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={onOpenDetails}
+          className="inline-flex cursor-pointer items-center gap-1 text-mist transition-colors hover:text-violet"
+        >
+          <span>{t(`projects.${detailLabelKey || 'details'}`)}</span>
+          <ArrowRight size={13} aria-hidden="true" />
+        </button>
       </div>
-    </RevealOnScroll>
+    </article>
   )
 }
 

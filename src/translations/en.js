@@ -1,10 +1,10 @@
 const en = {
   nav: {
-    home: 'Home',
-    about: 'About',
+    location: 'Phnom Penh',
     projects: 'Projects',
     skills: 'Skills',
     experience: 'Experience',
+    repos: 'Repos',
     contact: 'Contact',
     talk: "Let's talk",
   },
@@ -20,61 +20,44 @@ const en = {
     switchToLight: 'Switch to light theme',
     switchToDark: 'Switch to dark theme',
     scrollToTop: 'Scroll back to top',
+    closeModal: 'Close dialog',
+    downloadResume: 'Download resume PDF',
   },
   hero: {
-    statusBadge: 'Open for Banking Backend Internships',
-    greeting: "Hey, I'm",
-    roles: [
-      'Java & Spring Boot Backend Developer',
-      'Full-Stack Developer',
-      'React & Tailwind CSS Builder',
-      'Aspiring Banking-Industry Engineer',
-    ],
-    description:
-      'Software Engineering student at Limkokwing University building reliable backend APIs with Java, Spring Boot & MySQL, paired with clean React frontends — targeting a backend internship in the banking industry.',
-    resume: 'Download Resume',
-    viewProjects: 'View Projects',
-    contactMe: 'Contact Me',
+    status: 'Available for banking backend internships',
+    role: 'Java & Spring Boot Backend · Full-Stack Developer',
+    intro:
+      'Year 2 Software Engineering student at Limkokwing University in Phnom Penh. I build REST APIs with Java, Spring Boot & MySQL, full-stack e-commerce web apps with React, and run Anteiku Shop outside class.',
+    resume: 'Resume (PDF)',
+    downloadPdf: 'Download PDF',
+    openInNewTab: 'Open in New Tab',
+    resumeModalTitle: 'Sum Panha — Resume (PDF)',
+    viewProjects: 'Selected Work',
     imageAlt: 'Sum Panha portrait',
-    cardSubtitle: 'Software Engineering • Limkokwing Univ.',
+    cardSubtitle: 'Software Engineering · Limkokwing Univ.',
     available: 'Available',
-    codeStatus: '200 OK • Spring Boot 3 • MySQL',
-  },
-  about: {
-    eyebrow: 'About Me',
-    title: 'A bit about my journey',
-    subtitle: 'Backend-focused, frontend-capable, and endlessly curious.',
-    student: 'Software Engineering Student',
-    paragraphs: [
-      "I'm a Software Engineering student who got into programming through Java fundamentals and C++, and have been building ever since — from console banking applications to full React frontends. My focus today is backend engineering with Java and Spring Boot, aiming to contribute to resilient banking and fintech systems.",
-      'Outside of coursework, I run Anteiku Shop, an anime merchandise business in Cambodia, which has taught me just as much about operations, inventory systems, and customer trust as any classroom project has about code.',
-    ],
-    viewJourney: 'View my experience',
-    cards: [
-      {
-        title: 'University',
-        text: 'Bachelor of Software Engineering at Limkokwing University, Cambodia (2024–2028).',
-      },
-      {
-        title: 'Current Goal',
-        text: 'Landing a backend-focused internship in the banking industry, working with Java & Spring Boot.',
-      },
-      {
-        title: 'Learning Journey',
-        text: 'Started with Java and C++ fundamentals, expanded into React web apps, and now deepening Spring Boot & relational database design.',
-      },
-      {
-        title: 'Next Focus',
-        text: 'Mastering REST API security, PostgreSQL/MySQL optimization, Docker containerization, and clean system architecture.',
-      },
+    copy: 'Copy',
+    copied: 'Copied',
+    facts: [
+      { label: 'University', value: 'Limkokwing (2024–2028)' },
+      { label: 'Target Role', value: 'Banking Backend Intern' },
+      { label: 'Venture', value: 'Founder, Anteiku Shop' },
+      { label: 'Location', value: 'Phnom Penh, KH' },
     ],
   },
   projects: {
-    eyebrow: 'Projects',
-    title: 'Featured Work',
-    subtitle: 'Backend architectures, relational databases, and full-stack web builds from coursework and independent projects.',
-    code: 'GitHub',
-    liveDemo: 'Live Demo',
+    eyebrow: 'Selected Work',
+    title: 'Featured Projects',
+    subtitle: 'Backend APIs, full-stack e-commerce builds, and relational databases — click any card for architecture details.',
+    code: 'Code',
+    liveDemo: 'Live',
+    apiDocs: 'API Docs',
+    architecture: 'Architecture',
+    details: 'Details',
+    schema: 'Schema',
+    modalArchitecture: 'System Architecture',
+    modalEndpoints: 'Key Endpoints & Schema',
+    modalHighlights: 'Engineering Notes',
     viewGithub: 'GitHub Profile',
     privateRepo: 'Local / Coursework',
     previewAlt: 'project preview',
@@ -87,45 +70,76 @@ const en = {
     statuses: {
       live: 'Live',
       backend: 'Backend',
-      inProgress: 'In Progress',
+      fullstack: 'Full Stack',
+      inProgress: 'WIP',
     },
     items: {
       'bank-system': {
         title: 'Bank Management System',
         description:
-          'A Java application modeling core banking operations — account creation, deposits, withdrawals, transfers, and transaction history — built as groundwork for Spring Boot banking services.',
+          'Core banking accounts, deposits, transfers & transaction ledger built in Java as groundwork for Spring Boot banking services.',
+        highlights: [
+          'Account validation and transfer logic designed around ACID balance integrity',
+          'Structured transaction ledger keeping an auditable deposit/withdrawal history',
+          'Clean OOP service layer structured for Spring Boot REST controller expansion',
+        ],
+      },
+      'ecommerce-store': {
+        title: 'Full-Stack E-Commerce',
+        description:
+          'Online storefront, category search, persistent shopping cart, user authentication, and order checkout pipeline.',
+        highlights: [
+          'End-to-end flow connecting responsive storefront views to a relational database',
+          'Authentication, cart state persistence, and structured order checkout workflow',
+          'RESTful product, inventory, and order APIs with explicit error handling',
+        ],
       },
       reiatsu: {
         title: 'Reiatsu',
         description:
-          'An anime discovery web app pulling live series data from the Jikan API, featuring instant search, genre filtering, and a responsive catalogue of shows and characters.',
-      },
-      'anteiku-dashboard': {
-        title: 'Anteiku Shop Dashboard',
-        description:
-          'An internal admin dashboard built for my anime merchandise business to manage stock levels, customer orders, and 1688.com product sourcing for the Cambodian market.',
+          'Anime catalogue pulling live series, ratings, and character data from the Jikan REST API with search and genre filtering.',
+        highlights: [
+          'Live Jikan v4 REST API integration with instant search and pagination',
+          'Responsive catalogue cards for series metadata, scores, and characters',
+          'Deployed live on Vercel with fast client-side navigation',
+        ],
       },
       'hotel-db': {
         title: 'Hotel Booking Database',
         description:
-          'A normalized MySQL relational schema and Java backend module handling room availability, guest records, bookings, and reservation lookups with clean foreign-key integrity.',
+          'Normalized 3NF MySQL schema and Java module handling guest records, room inventory, and conflict-free reservations.',
+        highlights: [
+          'Third Normal Form (3NF) tables eliminating duplicate guest and room records',
+          'Strict primary and foreign key constraints across guests, rooms, and bookings',
+          'Parameterized SQL queries designed to prevent overlapping booking dates',
+        ],
+      },
+      'anteiku-dashboard': {
+        title: 'Anteiku Shop Dashboard',
+        description:
+          'Internal admin tool built for my anime merch store to track stock levels, customer orders, and 1688.com sourcing.',
+        highlights: [
+          'Single view for order status, stock counts, and restock thresholds',
+          'Workflow tailored to 1688.com supplier imports and local KHR/USD pricing',
+          'Modular React components ready to hook into a persistent backend API',
+        ],
       },
       'student-system': {
-        title: 'Student Management System Frontend',
+        title: 'Student Management UI',
         description:
-          'A responsive React dashboard interface for managing student profiles, course enrollments, attendance summaries, and searchable academic records.',
-      },
-      portfolio: {
-        title: 'Personal Portfolio',
-        description:
-          'This site — a bilingual (English/Khmer), dark/light-themed portfolio built with React, Vite, Tailwind CSS, and accessible Framer Motion animations.',
+          'Responsive React interface for managing student profiles, course enrollments, and searchable academic records.',
+        highlights: [
+          'Searchable student directory with live filtering and enrollment status',
+          'Reusable table and form components built with Tailwind CSS',
+          'Clean API client layer structured for a Spring Boot backend',
+        ],
       },
     },
   },
   skills: {
-    eyebrow: 'Skills',
+    eyebrow: 'Technical Stack',
     title: 'Tools I build with',
-    subtitle: 'Organized by layer so you can scan my backend, frontend, and tooling stack at a glance.',
+    subtitle: 'Organized by layer so you can scan my backend, database, frontend, and DevOps stack quickly.',
     categories: {
       backend: 'Backend & Databases',
       frontend: 'Frontend',
@@ -134,115 +148,67 @@ const en = {
     },
   },
   experience: {
-    eyebrow: 'Experience',
-    title: "What I've been doing",
-    subtitle: 'Hands-on backend engineering, business operations, and university software projects.',
-    items: {
-      backend: {
-        role: 'Backend Developer',
-        org: 'Java & Spring Boot Projects',
-        period: '2026 — Present',
-        description:
-          'Building backend services with Java and Spring Boot, focusing on RESTful API design, MySQL/PostgreSQL integration, authentication/authorization, and layered architecture.',
-      },
-      anteiku: {
-        role: 'Founder & Operations',
-        org: 'Anteiku Shop (E-Commerce)',
-        period: '2024 — Present',
-        description:
-          'Running an anime merchandise store in Cambodia — managing 1688.com supplier sourcing, order tracking, pricing, customer support, and building internal React tooling to streamline inventory.',
-      },
-      fullstack: {
-        role: 'Full-Stack & Academic Developer',
-        org: 'Limkokwing University & Independent Work',
-        period: '2024 — Present',
-        description:
-          'Applying OOP, data structures, relational database design, and modern React development across university coursework and live web applications.',
-      },
-    },
-    openToOpportunities: 'Open to opportunities',
-    currentlyAvailable: 'Currently available for',
-    availability: ['Backend Internship', 'Junior Developer', 'Freelance Projects'],
-  },
-  education: {
-    eyebrow: 'Education',
-    title: 'Academic background',
-    subtitle: 'The computer science foundation behind my engineering work.',
-    items: {
-      bachelor: {
-        degree: 'Bachelor of Software Engineering',
-        description:
-          'Coursework spanning OOP fundamentals, data structures, discrete mathematics, relational databases, and full-stack web development, with a dedicated focus on backend systems.',
-      },
-      highschool: {
-        degree: 'High School Diploma (Bac II — Grade B)',
-        description:
-          'Completed the national Bac II examination with Grade B, building strong analytical discipline and mathematical foundations for software engineering.',
-      },
-    },
-  },
-  services: {
-    eyebrow: 'Services',
-    title: 'What I can help with',
-    subtitle: 'Turning ideas into reliable, maintainable, and user-friendly software through clean engineering.',
-    relatedProjects: 'See related projects',
-    alwaysLearning: 'Always learning',
-    statementTitle: 'Building today, improving tomorrow.',
-    statement:
-      "My goal isn't just to write code. It's to understand how systems work under the hood, build them cleanly, and keep raising the bar.",
-    items: [
+    eyebrow: 'Experience & Education',
+    openFor: 'Open for',
+    viewProjects: 'See related projects',
+    availability: ['Backend Internship', 'Junior Developer', 'Freelance'],
+    rows: [
       {
-        title: 'Backend Development',
-        description: 'Java and Spring Boot REST services structured around clean, maintainable layered architecture.',
+        period: '2026 — Now',
+        title: 'Backend Developer',
+        subtitle: 'Java & Spring Boot REST APIs, MySQL/PostgreSQL, auth & layered architecture',
+        projectCategory: 'backend',
       },
       {
-        title: 'Frontend Development',
-        description: 'Building clean, responsive, accessible web interfaces with React and Tailwind CSS.',
+        period: '2024 — Now',
+        title: 'Founder, Anteiku Shop',
+        subtitle: 'Anime merch e-commerce ops, 1688.com sourcing, fulfillment & internal React tooling',
+        projectCategory: 'fullstack',
       },
       {
-        title: 'Database Design',
-        description: 'Normalized MySQL and PostgreSQL schemas modeled around real query patterns and integrity.',
+        period: '2024 — 2028',
+        title: 'B.Sc. Software Engineering',
+        subtitle: 'Limkokwing University, Phnom Penh — OOP, Data Structures & Databases',
+        projectCategory: 'all',
       },
       {
-        title: 'REST API Integration',
-        description: 'Connecting frontends to third-party or self-built APIs with reliable loading and error states.',
-      },
-      {
-        title: 'Responsive Websites',
-        description: 'Mobile-first layouts with light/dark themes that hold up cleanly across every screen size.',
-      },
-      {
-        title: 'Maintenance & Refactoring',
-        description: 'Bug fixes, performance optimization, and clean feature additions for existing codebases.',
+        period: '2023 — 2024',
+        title: 'High School Diploma (Bac II — Grade B)',
+        subtitle: 'Krou Yeung School',
+        projectCategory: null,
       },
     ],
   },
-  statistics: ['Featured Projects', 'Technologies & Tools', 'GitHub Repositories', 'Years Coding'],
-  testimonials: {
-    eyebrow: 'Testimonials',
-    title: 'What people say',
-    subtitle: 'Feedback from mentors and collaborators.',
-    items: [],
+  repos: {
+    eyebrow: 'GitHub Activity & Repos',
+    viewAll: 'All repos',
+    updated: 'Updated',
+    emptyDesc: 'Source repository on GitHub',
+    active: 'Active',
+    contributions: 'contributions in the last year',
+    recentGraph: 'Recent contribution graph',
   },
   contact: {
     eyebrow: 'Contact',
-    title: "Let's build something",
-    subtitle: 'Looking for a backend intern or collaborator? Send me a message and I will get back to you promptly.',
+    title: "Let's talk",
+    note:
+      'Looking for a Java & Spring Boot backend or full-stack intern in Phnom Penh? Email me directly or drop a quick note here — I reply fast.',
     nameLabel: 'Name',
     emailLabel: 'Email',
     messageLabel: 'Message',
-    name: 'Your Name',
-    email: 'you@example.com',
-    message: 'Tell me about the role, internship, or project...',
-    send: 'Send Message',
+    name: 'Your name',
+    email: 'you@company.com',
+    message: 'Role, internship timeline, or project details...',
+    send: 'Send message',
     sending: 'Sending...',
-    success: 'Message sent successfully! Thanks for reaching out — I will reply soon.',
-    error: 'Could not send message. Please try again or email me directly.',
-    directEmail: 'Or reach out directly',
+    success: 'Message sent. Thanks for reaching out — I will get back to you soon.',
+    error: 'Could not send message right now. Please email sumpanha1460@gmail.com directly.',
+    copy: 'Copy',
+    copied: 'Copied!',
   },
   footer: {
-    description: 'Software Engineering student building backend systems with Java & Spring Boot and modern React apps.',
-    builtWith: 'Built with React, Vite & Tailwind CSS.',
+    description: 'Software Engineering student building Java & Spring Boot backends and full-stack web apps.',
+    builtWith: 'Phnom Penh, Cambodia.',
   },
 }
 
