@@ -1,58 +1,74 @@
 import SectionHeading from '../UI/SectionHeading'
+import RevealOnScroll from '../UI/RevealOnScroll'
 import SkillMarquee from './SkillMarquee'
+import { SKILL_ICONS } from './skillIcons'
 import { SKILL_GROUPS } from '../../data/skills'
-import { useLanguage } from '../../context/LanguageContext'
+import { useLanguage } from '../../hooks/useLanguage'
 
 function Skills() {
   const { t } = useLanguage()
-  // Combine all skills from your existing skill groups
-  const allSkills = [
-    ...new Set(
-      SKILL_GROUPS.flatMap((group) => group.skills)
-    ),
-  ]
-
-  // Split them into two rows
-  const firstRow = allSkills.slice(0, Math.ceil(allSkills.length / 2))
-  const secondRow = allSkills.slice(Math.ceil(allSkills.length / 2))
+  const allSkills = SKILL_GROUPS.flatMap((group) => group.skills)
 
   return (
-    <section
-      id="skills"
-      className="overflow-hidden px-6 py-28"
-    >
+    <section id="skills" className="overflow-hidden px-6 py-24 sm:py-28">
       <div className="mx-auto max-w-6xl">
-
         <SectionHeading
           eyebrow={t('skills.eyebrow')}
           title={t('skills.title')}
           subtitle={t('skills.subtitle')}
         />
 
-        <div className="relative mt-16 space-y-8">
+        {/* Categorized scannable grid for quick recruiter review */}
+        <div className="grid gap-6 md:grid-cols-2">
+          {SKILL_GROUPS.map((group, groupIndex) => (
+            <RevealOnScroll
+              key={group.key}
+              delay={groupIndex * 0.06}
+              className="glass rounded-2xl p-6 transition-colors hover:border-violet/30"
+            >
+              <div className="mb-4 flex items-center justify-between">
+                <h3 className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-teal">
+                  {t(`skills.categories.${group.key}`)}
+                </h3>
+                <span className="font-mono text-[11px] text-mist-faint">
+                  {group.skills.length}
+                </span>
+              </div>
 
-          {/* First moving line */}
-          <SkillMarquee
-            skills={firstRow}
-            direction="left"
-            duration={18}
-          />
+              <div className="flex flex-wrap gap-2.5">
+                {group.skills.map((skill) => {
+                  const tech = SKILL_ICONS[skill]
+                  const Icon = tech?.icon
 
-          {/* Second moving line */}
-          <SkillMarquee
-            skills={secondRow}
-            direction="right"
-            duration={22}
-          />
-
-          {/* Left fade */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-linear-to-r from-background to-transparent" />
-
-          {/* Right fade */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-linear-to-l from-background to-transparent" />
-
+                  return (
+                    <span
+                      key={skill}
+                      className="inline-flex items-center gap-2 rounded-xl border border-border bg-ink-soft/60 px-3 py-2 text-xs font-medium text-mist transition-all duration-200 hover:-translate-y-0.5 hover:border-violet/40"
+                    >
+                      {Icon && (
+                        <Icon
+                          size={16}
+                          style={
+                            tech.color === 'currentColor'
+                              ? undefined
+                              : { color: tech.color }
+                          }
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{skill}</span>
+                    </span>
+                  )
+                })}
+              </div>
+            </RevealOnScroll>
+          ))}
         </div>
 
+        {/* Subtle continuous strip below with fixed ink edge fades */}
+        <div className="mt-10">
+          <SkillMarquee skills={allSkills} direction="left" duration={28} />
+        </div>
       </div>
     </section>
   )

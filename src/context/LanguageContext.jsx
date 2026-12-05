@@ -1,11 +1,11 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import en from '../translations/en'
 import km from '../translations/km'
+import { LanguageContext } from './contexts'
 
 const LANGUAGE_STORAGE_KEY = 'language'
 const LANGUAGE_DOCUMENT_CODES = { en: 'en', km: 'km' }
 const translations = { en, km }
-const LanguageContext = createContext(null)
 
 function getInitialLanguage() {
   const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY)
@@ -21,9 +21,10 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = LANGUAGE_DOCUMENT_CODES[language]
-    document.title = language === 'km'
-      ? 'Nhazz — អ្នកអភិវឌ្ឍ Full Stack'
-      : 'Nhazz — Full Stack Developer'
+    document.title =
+      language === 'km'
+        ? 'Sum Panha — អ្នកអភិវឌ្ឍ Backend និង Full-Stack'
+        : 'Sum Panha — Backend & Full-Stack Developer'
     localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
   }, [language])
 
@@ -44,10 +45,4 @@ export function LanguageProvider({ children }) {
       {children}
     </LanguageContext.Provider>
   )
-}
-
-export function useLanguage() {
-  const context = useContext(LanguageContext)
-  if (!context) throw new Error('useLanguage must be used within a LanguageProvider')
-  return context
 }

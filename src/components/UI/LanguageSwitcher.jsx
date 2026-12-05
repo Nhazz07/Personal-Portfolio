@@ -1,5 +1,5 @@
 import { Languages } from 'lucide-react'
-import { useLanguage } from '../../context/LanguageContext'
+import { useLanguage } from '../../hooks/useLanguage'
 
 function LanguageSwitcher({ className = '' }) {
   const { language, toggleLanguage, t } = useLanguage()
@@ -15,7 +15,7 @@ function LanguageSwitcher({ className = '' }) {
       onClick={toggleLanguage}
       aria-label={nextLanguageLabel}
       title={nextLanguageLabel}
-      className={`inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3 text-xs font-medium text-mist-muted transition-colors hover:border-border-strong hover:text-mist focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet ${className}`}
+      className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border px-3 text-xs font-medium text-mist-muted transition-colors hover:border-border-strong hover:text-mist focus-visible:outline-2 focus-visible:outline-violet ${className}`}
     >
       <Languages size={15} aria-hidden="true" />
       <span aria-hidden="true">{isKhmer ? '🇰🇭' : '🇬🇧'}</span>

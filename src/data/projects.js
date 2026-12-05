@@ -1,59 +1,61 @@
-import ReiatsuImage from '../assets/images/Reiatsu.png'
-import Portfolio from '../assets/images/portfolio.png'
-import ComingSoon from '../assets/images/comingsoon.jpg'
+import ReiatsuImage from '../assets/images/Reiatsu.webp'
+
+export const PROJECT_CATEGORIES = ['all', 'backend', 'fullstack', 'frontend']
+
 export const PROJECTS = [
   {
-    title: 'Personal Portfolio',
-    description:
-      'This site — a React, Vite, and Tailwind CSS portfolio built from scratch with a component-based architecture and Framer Motion animations.',
-    tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
-    image: Portfolio,
-    github: '#',
-    demo: '#',
+    id: 'bank-system',
+    category: 'backend',
+    status: 'backend',
+    visual: 'bank-api',
+    tech: ['Java', 'OOP', 'Spring Boot'],
+    github: null,
+    demo: null,
   },
   {
-    title: 'Anteiku Shop Dashboard',
-    description:
-      'An admin dashboard for an anime merchandise business, managing inventory, orders, and product listings sourced from 1688.com for the Cambodian market.',
-    tech: ['React', 'Tailwind CSS', 'JavaScript'],
-     image:ComingSoon,
-    github: '#',
-    demo: '#',
-  },
-  {
-    title: 'Reiatsu',
-    description:
-      'An anime fan site pulling live series data from the Jikan API, with search, filtering, and a browsable catalogue of shows and characters.',
+    id: 'reiatsu',
+    category: 'frontend',
+    status: 'live',
+    visual: 'image',
+    image: ReiatsuImage,
     tech: ['React', 'Tailwind CSS', 'Jikan API'],
-     image: ReiatsuImage,
     github: 'https://github.com/Nhazz07/Reiatsu-Project',
     demo: 'https://reiatsu-project-rvei.vercel.app/',
   },
   {
-    title: 'Student Management System Frontend',
-    description:
-      '',
-    tech: ['JavaScript', 'Reactjs', 'Tailwind css'],
-     image: ComingSoon,
-    github: '#',
-    demo: '#',
+    id: 'anteiku-dashboard',
+    category: 'fullstack',
+    status: 'inProgress',
+    visual: 'dashboard',
+    tech: ['React', 'Tailwind CSS', 'JavaScript'],
+    github: null,
+    demo: null,
   },
   {
-    title: 'Bank Management System',
-    description:
-      'A Java console application modeling core banking operations — account creation, deposits, withdrawals, and transaction history — as groundwork for backend banking-domain work.',
-    tech: ['Java', 'OOP'],
-     image: ComingSoon,
-    github: '#',
-    demo: '#',
+    id: 'hotel-db',
+    category: 'backend',
+    status: 'backend',
+    visual: 'hotel-erd',
+    tech: ['Java', 'MySQL', 'SQL'],
+    github: null,
+    demo: null,
   },
   {
-    title: 'Hotel Booking Database',
-    description:
-      'A relational database design and Java application for managing room bookings, guests, and reservations with normalized MySQL schemas.',
-    tech: ['Java', 'MySQL'],
-      image: ComingSoon,
-    github: '#',
-    demo: '#',
+    id: 'student-system',
+    category: 'frontend',
+    status: 'inProgress',
+    visual: 'student-ui',
+    tech: ['React', 'Tailwind CSS', 'JavaScript'],
+    github: null,
+    demo: null,
+  },
+  {
+    id: 'portfolio',
+    category: 'frontend',
+    status: 'live',
+    visual: 'portfolio-ui',
+    tech: ['React', 'Vite', 'Tailwind CSS', 'Framer Motion'],
+    github: 'https://github.com/Nhazz07',
+    demo: null,
   },
 ]

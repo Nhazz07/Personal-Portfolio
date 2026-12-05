@@ -1,26 +1,21 @@
+import { Code2, Server, Store } from 'lucide-react'
+
 export const EXPERIENCE = [
   {
-    role: 'Full-Stack Developer',
-    org: 'Personal Projects',
-    period: '2024 — Present',
-    description:
-      'Designing and building web applications using React, JavaScript, Java, Spring Boot, and relational databases, while developing practical frontend and backend development skills.',
+    id: 'backend',
+    icon: Server,
+    accent: 'text-teal',
   },
   {
-    role: 'Software Developer',
-    org: 'Academic Projects',
-    period: '2024 — Present',
-    description:
-      'Applying software engineering principles through university projects involving object-oriented programming, data structures, databases, system design, and application development.',
+    id: 'anteiku',
+    icon: Store,
+    accent: 'text-violet',
   },
   {
-    role: 'Backend Developer',
-    org: 'Java & Spring Boot Projects',
-    period: '2026 — Present',
-    description:
-      'Building backend applications with Java and Spring Boot, focusing on REST APIs, database integration, authentication, authorization, and clean application architecture.',
+    id: 'fullstack',
+    icon: Code2,
+    accent: 'text-electric',
   },
-
 ]
 
 export const AVAILABILITY = [

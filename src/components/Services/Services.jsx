@@ -2,21 +2,20 @@ import { ArrowRight } from 'lucide-react'
 import { SERVICES } from '../../data/services'
 import RevealOnScroll from '../UI/RevealOnScroll'
 import SectionHeading from '../UI/SectionHeading'
-import { useLanguage } from '../../context/LanguageContext'
+import { useLanguage } from '../../hooks/useLanguage'
 
-function Services() {
+function Services({ onSelectProjectCategory }) {
   const { t } = useLanguage()
   const translatedItems = t('services.items')
 
   return (
-    <section id="services" className="relative overflow-hidden px-6 py-28">
-
-      {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-violet/10 blur-3xl" />
+    <section id="services" className="relative overflow-hidden px-6 py-24 sm:py-28">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-20 -z-10 h-72 w-72 -translate-x-1/2 rounded-full bg-violet/10 blur-3xl"
+      />
 
       <div className="mx-auto max-w-6xl">
-
-        {/* Heading */}
         <SectionHeading
           eyebrow={t('services.eyebrow')}
           title={t('services.title')}
@@ -25,175 +24,78 @@ function Services() {
 
         {/* Services Grid */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {SERVICES.map(({ icon: Icon, projectCategory }, i) => (
+            <RevealOnScroll
+              key={translatedItems[i].title}
+              delay={(i % 3) * 0.06}
+              className="glass group relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-violet/40 hover:shadow-[0_0_35px_rgba(139,92,246,0.12)]"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-16 -top-16 h-32 w-32 rounded-full bg-violet/10 blur-3xl"
+              />
 
-          {SERVICES.map(
-            ({ icon: Icon }, i) => (
-              <RevealOnScroll
-                key={translatedItems[i].title}
-                delay={(i % 3) * 0.08}
-                className="
-                  group relative overflow-hidden rounded-2xl
-                  border border-border
-                  bg-surface/40
-                  p-6
-                  transition-all duration-300
-                  hover:-translate-y-1
-                  hover:border-violet/40
-                  hover:shadow-[0_0_35px_rgba(139,92,246,0.12)]
-                "
-              >
+              <span className="absolute right-5 top-5 font-mono text-xs text-mist-muted/50">
+                {String(i + 1).padStart(2, '0')}
+              </span>
 
-                {/* Card glow */}
-                <div
-                  className="
-                    pointer-events-none absolute
-                    -right-16 -top-16
-                    h-32 w-32
-                    rounded-full
-                    bg-violet/10
-                    blur-3xl
-                    transition-opacity duration-300
-                    group-hover:opacity-100
-                  "
-                />
-
-                {/* Number */}
-                <span className="
-                  absolute right-5 top-5
-                  font-mono text-xs
-                  text-mist-muted/50
-                ">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-
+              <div>
                 {/* Icon */}
-                <div className="
-                  relative mb-6
-                  flex h-12 w-12
-                  items-center justify-center
-                  rounded-xl
-                  bg-gradient-to-br
-                  from-electric to-violet
-                  shadow-lg
-                  shadow-violet/20
-                  transition-transform duration-300
-                  group-hover:scale-105
-                ">
-                  <Icon size={19} className="text-mist" />
+                <div className="relative mb-6 flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br from-electric to-violet shadow-lg shadow-violet/20 transition-transform duration-300 group-hover:scale-105">
+                  <Icon size={19} className="text-white" />
                 </div>
 
-                {/* Content */}
-                <div className="relative">
+                <h3 className="font-display text-lg font-semibold text-mist">
+                  {translatedItems[i].title}
+                </h3>
 
-                  <h3 className="
-                    font-display
-                    text-lg
-                    font-semibold
-                    text-mist
-                  ">
-                    {translatedItems[i].title}
-                  </h3>
+                <p className="mt-2 text-sm leading-relaxed text-mist-muted">
+                  {translatedItems[i].description}
+                </p>
+              </div>
 
-                  <p className="
-                    mt-2
-                    text-sm
-                    leading-relaxed
-                    text-mist-muted
-                  ">
-                    {translatedItems[i].description}
-                  </p>
+              <a
+                href="#projects"
+                onClick={() => onSelectProjectCategory?.(projectCategory)}
+                className="group/link mt-5 inline-flex items-center gap-2 text-sm font-medium text-violet transition-colors hover:text-electric"
+              >
+                {t('services.relatedProjects')}
+                <ArrowRight
+                  size={15}
+                  className="transition-transform group-hover/link:translate-x-1"
+                />
+              </a>
 
-                  {/* Related projects */}
-                <a
-  href="#projects"
-  className="group mt-5 inline-flex items-center gap-2 text-sm font-medium text-violet transition-colors hover:text-electric"
->
-  {t('services.relatedProjects')}
-  <ArrowRight
-    size={15}
-    className="transition-transform group-hover:translate-x-1"
-  />
-</a>
-
-                </div>
-
-                {/* Bottom accent */}
-                <div className="
-                  absolute bottom-0 left-0
-                  h-px w-0
-                  bg-gradient-to-r
-                  from-electric
-                  via-violet
-                  to-transparent
-                  transition-all duration-500
-                  group-hover:w-full
-                " />
-
-              </RevealOnScroll>
-            )
-          )}
-
+              <div
+                aria-hidden="true"
+                className="absolute bottom-0 left-0 h-px w-0 bg-linear-to-r from-electric via-violet to-transparent transition-all duration-500 group-hover:w-full"
+              />
+            </RevealOnScroll>
+          ))}
         </div>
 
-        {/* Bottom statement */}
+        {/* Bottom Statement */}
         <RevealOnScroll
-          delay={0.2}
-          className="
-            relative mt-10 overflow-hidden
-            rounded-2xl
-            border border-border
-            bg-surface/40
-            p-8
-            text-center
-          "
+          delay={0.15}
+          className="glass relative mt-10 overflow-hidden rounded-2xl p-8 text-center"
         >
-
-          {/* Glow */}
-          <div className="
-            pointer-events-none absolute
-            left-1/2 top-0
-            h-32 w-64
-            -translate-x-1/2
-            rounded-full
-            bg-violet/10
-            blur-3xl
-          " />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-0 h-32 w-64 -translate-x-1/2 rounded-full bg-violet/10 blur-3xl"
+          />
 
           <div className="relative">
-
-            <p className="
-              font-mono text-xs
-              uppercase tracking-[0.2em]
-              text-teal
-            ">
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-teal">
               {t('services.alwaysLearning')}
             </p>
-
-            <h3 className="
-              mt-3
-              font-display
-              text-xl
-              font-semibold
-              text-mist
-              sm:text-2xl
-            ">
+            <h3 className="mt-3 font-display text-xl font-semibold text-mist sm:text-2xl">
               {t('services.statementTitle')}
             </h3>
-
-            <p className="
-              mx-auto mt-3
-              max-w-2xl
-              text-sm
-              leading-relaxed
-              text-mist-muted
-            ">
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-mist-muted">
               {t('services.statement')}
             </p>
-
           </div>
-
         </RevealOnScroll>
-
       </div>
     </section>
   )

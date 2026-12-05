@@ -2,8 +2,8 @@ const en = {
   nav: {
     home: 'Home',
     about: 'About',
-    skills: 'Skills',
     projects: 'Projects',
+    skills: 'Skills',
     experience: 'Experience',
     contact: 'Contact',
     talk: "Let's talk",
@@ -22,19 +22,23 @@ const en = {
     scrollToTop: 'Scroll back to top',
   },
   hero: {
+    statusBadge: 'Open for Banking Backend Internships',
     greeting: "Hey, I'm",
     roles: [
-      'Full Stack Developer',
-      'Java & Spring Boot Learner',
-      'React Developer',
-      'UX/UI Designer',
+      'Java & Spring Boot Backend Developer',
+      'Full-Stack Developer',
+      'React & Tailwind CSS Builder',
       'Aspiring Banking-Industry Engineer',
     ],
     description:
-      'Software Engineering student at Limkokwing University, building backend systems with Java and Spring Boot while sharpening full-stack skills with React — aiming for a banking-industry internship.',
-    resume: 'Resume',
+      'Software Engineering student at Limkokwing University building reliable backend APIs with Java, Spring Boot & MySQL, paired with clean React frontends — targeting a backend internship in the banking industry.',
+    resume: 'Download Resume',
+    viewProjects: 'View Projects',
     contactMe: 'Contact Me',
-    imageAlt: 'Nhazz',
+    imageAlt: 'Sum Panha portrait',
+    cardSubtitle: 'Software Engineering • Limkokwing Univ.',
+    available: 'Available',
+    codeStatus: '200 OK • Spring Boot 3 • MySQL',
   },
   about: {
     eyebrow: 'About Me',
@@ -42,14 +46,14 @@ const en = {
     subtitle: 'Backend-focused, frontend-capable, and endlessly curious.',
     student: 'Software Engineering Student',
     paragraphs: [
-      "I'm a software engineering student who got into programming through Java fundamentals and C++, and have been building things ever since — from console applications to full React frontends. These days, my focus is shifting toward backend development with Java and Spring Boot, with an eye on breaking into the banking industry as a backend engineer.",
-      'Outside of coursework, I run Anteiku Shop, an anime merchandise business, which has taught me as much about execution and customer trust as any classroom project has about code.',
+      "I'm a Software Engineering student who got into programming through Java fundamentals and C++, and have been building ever since — from console banking applications to full React frontends. My focus today is backend engineering with Java and Spring Boot, aiming to contribute to resilient banking and fintech systems.",
+      'Outside of coursework, I run Anteiku Shop, an anime merchandise business in Cambodia, which has taught me just as much about operations, inventory systems, and customer trust as any classroom project has about code.',
     ],
-    viewJourney: 'View my journey',
+    viewJourney: 'View my experience',
     cards: [
       {
         title: 'University',
-        text: 'Software Engineering student at Limkokwing University, Cambodia (2024–2028).',
+        text: 'Bachelor of Software Engineering at Limkokwing University, Cambodia (2024–2028).',
       },
       {
         title: 'Current Goal',
@@ -57,152 +61,188 @@ const en = {
       },
       {
         title: 'Learning Journey',
-        text: 'Started with Java and C++ fundamentals, moved into web development with React, and am now deepening my backend skills.',
+        text: 'Started with Java and C++ fundamentals, expanded into React web apps, and now deepening Spring Boot & relational database design.',
       },
       {
-        title: 'Future Learning Journey',
-        text: 'Deepening my backend skills with Java and Spring Boot while continuing to grow in React, system design, databases, and cloud technologies — with the goal of becoming a strong full-stack and backend engineer.',
+        title: 'Next Focus',
+        text: 'Mastering REST API security, PostgreSQL/MySQL optimization, Docker containerization, and clean system architecture.',
       },
-    ],
-  },
-  skills: {
-    eyebrow: 'Skills',
-    title: 'Tools I build with',
-    subtitle: 'A growing toolkit spanning frontend, backend, and the languages underneath both.',
-  },
-  education: {
-    eyebrow: 'Education',
-    title: 'Academic background',
-    subtitle: 'The foundation behind my software engineering journey.',
-    items: [
-      {
-        degree: 'High School Student',
-        description: 'Successfully completed the Bac II examination with a Grade B, demonstrating strong academic performance, dedication, and consistent commitment to achieving educational goals.',
-      },
-      {
-        degree: 'Bachelor of Software Engineering',
-        description: 'Coursework spanning OOP fundamentals, data structures, discrete mathematics, and full-stack web development, with a growing focus on backend systems.',
-      },
-    ],
-  },
-  experience: {
-    eyebrow: 'Experience',
-    title: "What I've been doing",
-    subtitle: 'My academic journey and growth so far.',
-    items: [
-      {
-        role: 'Full-Stack Developer',
-        org: 'Personal Projects',
-        period: '2024 — Present',
-        description: 'Designing and building web applications using React, JavaScript, Java, Spring Boot, and relational databases, while developing practical frontend and backend development skills.',
-      },
-      {
-        role: 'Software Developer',
-        org: 'Academic Projects',
-        period: '2024 — Present',
-        description: 'Applying software engineering principles through university projects involving object-oriented programming, data structures, databases, system design, and application development.',
-      },
-      {
-        role: 'Backend Developer',
-        org: 'Java & Spring Boot Projects',
-        period: '2026 — Present',
-        description: 'Building backend applications with Java and Spring Boot, focusing on REST APIs, database integration, authentication, authorization, and clean application architecture.',
-      },
-    ],
-    openToOpportunities: 'Open to opportunities',
-    currentlyAvailable: 'Currently available for',
-    availability: ['Backend Internship', 'Junior Developer', 'Freelance Projects'],
-  },
-  services: {
-    eyebrow: 'Services',
-    title: 'What I can help with',
-    subtitle: 'Turning ideas into reliable, scalable, and user-friendly solutions through clean code and modern technologies.',
-    relatedProjects: 'See related projects',
-    alwaysLearning: 'Always learning',
-    statementTitle: 'Building today, improving tomorrow.',
-    statement: "My goal isn't just to write code. It's to understand how systems work, build them properly, and keep getting better.",
-    items: [
-      { title: 'Frontend Development', description: 'Building clean, responsive interfaces with React and Tailwind CSS.' },
-      { title: 'Backend Development', description: 'Java and Spring Boot services designed around clear, maintainable architecture.' },
-      { title: 'Responsive Websites', description: 'Mobile-first layouts that hold up cleanly across every screen size.' },
-      { title: 'REST API Integration', description: 'Connecting frontends to APIs — third-party or self-built — with proper error handling.' },
-      { title: 'Database Design', description: 'Normalized MySQL schemas built around how the data will actually be used.' },
-      { title: 'Maintenance', description: 'Ongoing fixes, refactors, and small feature work for existing codebases.' },
     ],
   },
   projects: {
     eyebrow: 'Projects',
-    title: "Things I've built",
-    subtitle: 'A mix of frontend, backend, and full-stack work — spanning coursework and independent builds.',
-    code: 'Code',
+    title: 'Featured Work',
+    subtitle: 'Backend architectures, relational databases, and full-stack web builds from coursework and independent projects.',
+    code: 'GitHub',
     liveDemo: 'Live Demo',
+    viewGithub: 'GitHub Profile',
+    privateRepo: 'Local / Coursework',
     previewAlt: 'project preview',
+    filters: {
+      all: 'All',
+      backend: 'Backend',
+      fullstack: 'Full Stack',
+      frontend: 'Frontend',
+    },
+    statuses: {
+      live: 'Live',
+      backend: 'Backend',
+      inProgress: 'In Progress',
+    },
+    items: {
+      'bank-system': {
+        title: 'Bank Management System',
+        description:
+          'A Java application modeling core banking operations — account creation, deposits, withdrawals, transfers, and transaction history — built as groundwork for Spring Boot banking services.',
+      },
+      reiatsu: {
+        title: 'Reiatsu',
+        description:
+          'An anime discovery web app pulling live series data from the Jikan API, featuring instant search, genre filtering, and a responsive catalogue of shows and characters.',
+      },
+      'anteiku-dashboard': {
+        title: 'Anteiku Shop Dashboard',
+        description:
+          'An internal admin dashboard built for my anime merchandise business to manage stock levels, customer orders, and 1688.com product sourcing for the Cambodian market.',
+      },
+      'hotel-db': {
+        title: 'Hotel Booking Database',
+        description:
+          'A normalized MySQL relational schema and Java backend module handling room availability, guest records, bookings, and reservation lookups with clean foreign-key integrity.',
+      },
+      'student-system': {
+        title: 'Student Management System Frontend',
+        description:
+          'A responsive React dashboard interface for managing student profiles, course enrollments, attendance summaries, and searchable academic records.',
+      },
+      portfolio: {
+        title: 'Personal Portfolio',
+        description:
+          'This site — a bilingual (English/Khmer), dark/light-themed portfolio built with React, Vite, Tailwind CSS, and accessible Framer Motion animations.',
+      },
+    },
+  },
+  skills: {
+    eyebrow: 'Skills',
+    title: 'Tools I build with',
+    subtitle: 'Organized by layer so you can scan my backend, frontend, and tooling stack at a glance.',
+    categories: {
+      backend: 'Backend & Databases',
+      frontend: 'Frontend',
+      tools: 'DevOps & Tools',
+      core: 'Core Languages & VCS',
+    },
+  },
+  experience: {
+    eyebrow: 'Experience',
+    title: "What I've been doing",
+    subtitle: 'Hands-on backend engineering, business operations, and university software projects.',
+    items: {
+      backend: {
+        role: 'Backend Developer',
+        org: 'Java & Spring Boot Projects',
+        period: '2026 — Present',
+        description:
+          'Building backend services with Java and Spring Boot, focusing on RESTful API design, MySQL/PostgreSQL integration, authentication/authorization, and layered architecture.',
+      },
+      anteiku: {
+        role: 'Founder & Operations',
+        org: 'Anteiku Shop (E-Commerce)',
+        period: '2024 — Present',
+        description:
+          'Running an anime merchandise store in Cambodia — managing 1688.com supplier sourcing, order tracking, pricing, customer support, and building internal React tooling to streamline inventory.',
+      },
+      fullstack: {
+        role: 'Full-Stack & Academic Developer',
+        org: 'Limkokwing University & Independent Work',
+        period: '2024 — Present',
+        description:
+          'Applying OOP, data structures, relational database design, and modern React development across university coursework and live web applications.',
+      },
+    },
+    openToOpportunities: 'Open to opportunities',
+    currentlyAvailable: 'Currently available for',
+    availability: ['Backend Internship', 'Junior Developer', 'Freelance Projects'],
+  },
+  education: {
+    eyebrow: 'Education',
+    title: 'Academic background',
+    subtitle: 'The computer science foundation behind my engineering work.',
+    items: {
+      bachelor: {
+        degree: 'Bachelor of Software Engineering',
+        description:
+          'Coursework spanning OOP fundamentals, data structures, discrete mathematics, relational databases, and full-stack web development, with a dedicated focus on backend systems.',
+      },
+      highschool: {
+        degree: 'High School Diploma (Bac II — Grade B)',
+        description:
+          'Completed the national Bac II examination with Grade B, building strong analytical discipline and mathematical foundations for software engineering.',
+      },
+    },
+  },
+  services: {
+    eyebrow: 'Services',
+    title: 'What I can help with',
+    subtitle: 'Turning ideas into reliable, maintainable, and user-friendly software through clean engineering.',
+    relatedProjects: 'See related projects',
+    alwaysLearning: 'Always learning',
+    statementTitle: 'Building today, improving tomorrow.',
+    statement:
+      "My goal isn't just to write code. It's to understand how systems work under the hood, build them cleanly, and keep raising the bar.",
     items: [
       {
-        title: 'Personal Portfolio',
-        description: 'This site — a React, Vite, and Tailwind CSS portfolio built from scratch with a component-based architecture and Framer Motion animations.',
+        title: 'Backend Development',
+        description: 'Java and Spring Boot REST services structured around clean, maintainable layered architecture.',
       },
       {
-        title: 'Anteiku Shop Dashboard',
-        description: 'An admin dashboard for an anime merchandise business, managing inventory, orders, and product listings sourced from 1688.com for the Cambodian market.',
+        title: 'Frontend Development',
+        description: 'Building clean, responsive, accessible web interfaces with React and Tailwind CSS.',
       },
       {
-        title: 'Reiatsu',
-        description: 'An anime fan site pulling live series data from the Jikan API, with search, filtering, and a browsable catalogue of shows and characters.',
+        title: 'Database Design',
+        description: 'Normalized MySQL and PostgreSQL schemas modeled around real query patterns and integrity.',
       },
       {
-        title: 'Student Management System Frontend',
-        description: '',
+        title: 'REST API Integration',
+        description: 'Connecting frontends to third-party or self-built APIs with reliable loading and error states.',
       },
       {
-        title: 'Bank Management System',
-        description: 'A Java console application modeling core banking operations — account creation, deposits, withdrawals, and transaction history — as groundwork for backend banking-domain work.',
+        title: 'Responsive Websites',
+        description: 'Mobile-first layouts with light/dark themes that hold up cleanly across every screen size.',
       },
       {
-        title: 'Hotel Booking Database',
-        description: 'A relational database design and Java application for managing room bookings, guests, and reservations with normalized MySQL schemas.',
+        title: 'Maintenance & Refactoring',
+        description: 'Bug fixes, performance optimization, and clean feature additions for existing codebases.',
       },
     ],
   },
-  statistics: ['Projects Built', 'Technologies Used', 'GitHub Repositories', 'Years Learning'],
+  statistics: ['Featured Projects', 'Technologies & Tools', 'GitHub Repositories', 'Years Coding'],
   testimonials: {
     eyebrow: 'Testimonials',
     title: 'What people say',
-    subtitle: 'Placeholder cards — swap these for real quotes before publishing.',
-    items: [
-      {
-        role: 'Professor / Mentor',
-        quote: 'Nhazz is a dedicated developer who consistently shows the ability to learn quickly and turn ideas into working applications. His work with Java, Spring Boot, databases, and frontend technologies demonstrates strong problem-solving skills and a willingness to improve. I have no doubt that he will excel in any software engineering role he pursues.',
-      },
-      {
-        role: 'Backend Builder',
-        quote: 'Nhazz has a strong foundation in backend development and consistently delivers high-quality code. His ability to understand complex systems and implement efficient solutions makes him a valuable asset to any development team.',
-      },
-      {
-        role: 'Collaborator',
-        quote: 'Nhazz is a great team member who always delivers on time and exceeds expectations. His communication skills and technical expertise make him a pleasure to work with.',
-      },
-    ],
+    subtitle: 'Feedback from mentors and collaborators.',
+    items: [],
   },
   contact: {
     eyebrow: 'Contact',
     title: "Let's build something",
-    subtitle: 'Feel free to send me a message.',
+    subtitle: 'Looking for a backend intern or collaborator? Send me a message and I will get back to you promptly.',
+    nameLabel: 'Name',
+    emailLabel: 'Email',
+    messageLabel: 'Message',
     name: 'Your Name',
-    email: 'Your Email',
-    message: 'Your Message',
+    email: 'you@example.com',
+    message: 'Tell me about the role, internship, or project...',
     send: 'Send Message',
-    success: '✅ Message sent successfully!',
-    error: 'Error',
-    unknownError: 'Unknown error',
+    sending: 'Sending...',
+    success: 'Message sent successfully! Thanks for reaching out — I will reply soon.',
+    error: 'Could not send message. Please try again or email me directly.',
+    directEmail: 'Or reach out directly',
   },
   footer: {
-    description: 'Software Engineering student building backend systems with Java & Spring Boot.',
+    description: 'Software Engineering student building backend systems with Java & Spring Boot and modern React apps.',
     builtWith: 'Built with React, Vite & Tailwind CSS.',
-  },
-  loading: {
-    welcome: 'WELCOME TO MY PERSONAL',
-    portfolio: 'PORTFOLIO',
   },
 }
 

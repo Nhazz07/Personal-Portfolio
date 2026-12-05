@@ -3,13 +3,13 @@ import RevealOnScroll from './RevealOnScroll'
 /**
  * Consistent "eyebrow + title + subtitle" header used at the top of every section.
  */
-function SectionHeading({ eyebrow, title, subtitle, align = 'center' }) {
+function SectionHeading({ eyebrow, title, subtitle, align = 'center', className = 'mb-14' }) {
   const alignment = align === 'left' ? 'text-left items-start' : 'text-center items-center'
 
   return (
-    <RevealOnScroll className={`mb-14 flex flex-col gap-3 ${alignment}`}>
+    <RevealOnScroll className={`flex flex-col gap-3 ${alignment} ${className}`}>
       {eyebrow && (
-        <span className="font-mono text-xs uppercase tracking-[0.2em] text-teal">
+        <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-teal">
           {eyebrow}
         </span>
       )}

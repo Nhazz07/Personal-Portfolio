@@ -1,50 +1,45 @@
 export const SKILL_GROUPS = [
   {
-    category: 'Frontend',
-    skills: [
-      'HTML',
-      'CSS',
-      'JavaScript',
-      'React',
-      'Tailwind CSS',
-      'Vite',
-    ],
-  },
-
-  {
-    category: 'Backend',
+    key: 'backend',
     skills: [
       'Java',
       'Spring Boot',
+      'MySQL',
+      'PostgreSQL',
       'PHP',
       'Laravel',
       'Firebase',
-      'MySQL',
-      'PostgreSQL',
     ],
   },
-
   {
-    category: 'Languages',
+    key: 'frontend',
     skills: [
-      'Java',
+      'React',
       'JavaScript',
-      'Python',
-      'C++',
+      'Tailwind CSS',
+      'Vite',
+      'HTML',
+      'CSS',
     ],
   },
-
   {
-    category: 'Tools',
+    key: 'tools',
     skills: [
+      'Docker',
+      'AWS',
+      'Postman',
+      'Fedora Linux',
+      'VS Code',
+      'Figma',
+    ],
+  },
+  {
+    key: 'core',
+    skills: [
+      'C++',
+      'Python',
       'Git',
       'GitHub',
-      'VS Code',
-      'Fedora Linux',
-      'Figma',
-      'Postman',
-      'AWS',
-      'Docker',
     ],
   },
 ]

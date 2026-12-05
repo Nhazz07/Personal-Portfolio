@@ -5,7 +5,7 @@
   --color-ink: #0a0b14;
   --color-ink-soft: #0f1120;
   --color-surface: #12142280;
-  --color-surface-strong: #171a2bcc;
+  --color-surface-strong: #131628eb;
   --color-border: #ffffff14;
   --color-border-strong: #ffffff26;
 
@@ -26,17 +26,23 @@
   --font-khmer: "Noto Sans Khmer", "Inter", sans-serif;
 }
 
+:root {
+  color-scheme: dark;
+}
+
 [data-theme="light"] {
+  color-scheme: light;
   --color-ink: #f5f6fb;
   --color-ink-soft: #eceefa;
-  --color-surface: #ffffffb3;
-  --color-surface-strong: #ffffffe6;
-  --color-border: #12142a14;
-  --color-border-strong: #12142a26;
+  --color-surface: #ffffffc7;
+  --color-surface-strong: #fffffff2;
+  --color-border: #12142a16;
+  --color-border-strong: #12142a2b;
 
   --color-mist: #12142a;
-  --color-mist-muted: #565a72;
-  --color-mist-faint: #8b8fa8;
+  --color-mist-muted: #4c516a;
+  --color-mist-faint: #7c819b;
+  --color-teal: #0f766e;
 }
 
 @layer base {
@@ -46,6 +52,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
@@ -79,7 +86,7 @@
 
   ::selection {
     background: var(--color-violet);
-    color: var(--color-mist);
+    color: #ffffff;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -105,5 +112,17 @@
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--color-border);
+  }
+
+  .glass-strong {
+    background: var(--color-surface-strong);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .hero-grid {
+    background-image: radial-gradient(var(--color-border-strong) 1px, transparent 1px);
+    background-size: 28px 28px;
   }
 }
