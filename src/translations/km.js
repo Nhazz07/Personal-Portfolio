@@ -27,7 +27,7 @@ const km = {
     status: 'អាចទទួលឱកាសហាត់ការ Backend វិស័យធនាគារ',
     role: 'អ្នកអភិវឌ្ឍ Backend (Java & Spring Boot) · Full-Stack',
     intro:
-      'និស្សិតវិស្វកម្មសូហ្វវែរឆ្នាំទី២ នៅសាកលវិទ្យាល័យ Limkokwing រាជធានីភ្នំពេញ។ ខ្ញុំបង្កើត REST API ដោយ Java, Spring Boot និង MySQL រួមទាំងគេហទំព័រ E-Commerce Full-Stack ដោយ React និងគ្រប់គ្រងហាង Anteiku Shop ក្រៅម៉ោងសិក្សា។',
+      'និស្សិតវិស្វកម្មសូហ្វវែរឆ្នាំទី 3 នៅសាកលវិទ្យាល័យ Limkokwing រាជធានីភ្នំពេញ។ ខ្ញុំបង្កើត REST API ដោយ Java, Spring Boot និង MySQL រួមទាំងគេហទំព័រ E-Commerce Full-Stack ដោយ React និងគ្រប់គ្រងហាង Anteiku Shop ក្រៅម៉ោងសិក្សា។',
     resume: 'ប្រវត្តិរូប (PDF)',
     downloadPdf: 'ទាញយក PDF',
     openInNewTab: 'បើកក្នុងផ្ទាំងថ្មី',

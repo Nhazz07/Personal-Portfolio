@@ -1,4 +1,4 @@
-import ReiatsuImage from '../assets/images/Reiatsu.webp'
+import ReiatsuImage from '../assets/images/Reiatsu.webp';
 
 export const PROJECT_CATEGORIES = ['all', 'backend', 'fullstack', 'frontend']
 
@@ -10,12 +10,12 @@ export const PROJECTS = [
     status: 'backend',
     visual: 'bank-api',
     detailLabelKey: 'architecture',
-    tech: ['Java', 'Spring Boot', 'MySQL'],
+    tech: ['Java', 'Spring Boot', 'Oracle'],
     github: null,
     demo: null,
     docs: null,
     image: null,
-    architecture: ['Client', 'JWT Auth', 'Transfer API', 'MySQL Ledger'],
+    architecture: ['Client', 'JWT Auth', 'Transfer API', 'Oracle Ledger'],
     endpoints: [
       { method: 'POST', path: '/api/v1/accounts' },
       { method: 'POST', path: '/api/v1/transfers' },
