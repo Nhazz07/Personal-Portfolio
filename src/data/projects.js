@@ -1,5 +1,6 @@
+import { image } from 'framer-motion/client';
 import ReiatsuImage from '../assets/images/Reiatsu.webp';
-
+import SolarSystem from "../assets/images/solar.png"
 export const PROJECT_CATEGORIES = ['all', 'backend', 'fullstack', 'frontend']
 
 export const PROJECTS = [
@@ -117,4 +118,20 @@ export const PROJECTS = [
       { method: 'GET', path: '/api/attendance/summary' },
     ],
   },
+
+   {
+    id: 'solar-system',
+    category: 'frontend',
+    year: '2025',
+    status: 'live',
+    visual: 'image',
+    detailLabelKey: 'details',
+    tech: ['React', 'JavaScript', 'Tailwind CSS'],
+    github: 'https://github.com/Nhazz07/solarSystem',
+    demo: 'https://solar-system-tzrr.vercel.app/',
+    docs: null,
+    image: SolarSystem,
+    architecture: ['Solar Overview', '3D Model', 'Learning', 'Quizzes'],
+    endpoints: null,
+  }
 ]

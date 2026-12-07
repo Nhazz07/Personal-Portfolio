@@ -134,6 +134,17 @@ const en = {
           'Clean API client layer structured for a Spring Boot backend',
         ],
       },
+
+      'solar-system': {
+  title: 'Solar Overview System',
+  description:
+    'Interactive visualization exploring planetary orbits, celestial bodies, and real-time solar system telemetry.',
+  highlights: [
+    'Interactive orbital simulations with adjustable playback speeds and zoom controls',
+    'Detailed planetary profiles covering mass, atmospheric composition, and moon counts',
+    'Responsive dark-mode UI designed for smooth exploration across desktop and mobile',
+  ],
+},
     },
   },
   skills: {
