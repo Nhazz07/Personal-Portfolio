@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import emailjs from '@emailjs/browser'
 import {
@@ -92,6 +92,7 @@ function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('idle')
   const [copied, setCopied] = useState(false)
+  const copyTimerRef = useRef(null)
 
   const [comments, setComments] = useState(() => loadStoredComments())
   const [commentForm, setCommentForm] = useState({
@@ -99,6 +100,12 @@ function Contact() {
     message: '',
     theme: 'cobalt',
   })
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current)
+    }
+  }, [])
 
   useEffect(() => {
     try {
@@ -116,13 +123,18 @@ function Contact() {
     }))
   }
 
+  const scheduleCopiedReset = () => {
+    setCopied(true)
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current)
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800)
+  }
+
   const handleCopyEmail = async (e) => {
     e.preventDefault()
     e.stopPropagation()
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
+      scheduleCopiedReset()
     } catch {
       const input = document.createElement('input')
       input.value = CONTACT_EMAIL
@@ -130,8 +142,7 @@ function Contact() {
       input.select()
       document.execCommand('copy')
       document.body.removeChild(input)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
+      scheduleCopiedReset()
     }
   }
 

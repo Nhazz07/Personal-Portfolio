@@ -93,13 +93,13 @@ function FolderShowcase({ onSelectTab }) {
                 {/* Back folder tab */}
                 <div className="relative h-44 w-full">
                   <div className="absolute left-0 top-0 h-7 w-24 rounded-t-xl border border-b-0 border-white/15 bg-[#182235]" />
-                  <div className="absolute inset-x-0 bottom-0 top-4 rounded-2xl rounded-tl-none border border-white/15 bg-gradient-to-b from-[#172236] to-[#0f1728] shadow-[0_18px_45px_rgba(0,0,0,0.5)] transition-colors duration-300 group-hover:border-[#38bdf8]/40" />
+                  <div className="absolute inset-x-0 bottom-0 top-4 rounded-2xl rounded-tl-none border border-white/15 bg-linear-to-b from-[#172236] to-[#0f1728] shadow-[0_18px_45px_rgba(0,0,0,0.5)] transition-colors duration-300 group-hover:border-[#38bdf8]/40" />
 
                   {/* Miniature fanned cards inside the folder */}
                   <FolderCardsPreview folderId={folder.id} />
 
                   {/* Front dark frosted glass flap with 3D open-on-hover tilt */}
-                  <div className="absolute inset-x-0 bottom-0 top-14 flex origin-bottom flex-col justify-between rounded-2xl border border-white/20 bg-gradient-to-b from-[#1d2b45]/82 via-[#121c30]/88 to-[#0b1322]/94 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md transition-transform duration-300 ease-out group-hover:[transform:rotateX(-22deg)_translateY(4px)]">
+                  <div className="absolute inset-x-0 bottom-0 top-14 flex origin-bottom flex-col justify-between rounded-2xl border border-white/20 bg-linear-to-b from-[#1d2b45]/82 via-[#121c30]/88 to-[#0b1322]/94 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md transition-transform duration-300 ease-out group-hover:[transform:rotateX(-22deg)_translateY(4px)]">
                     <div className="flex items-center justify-between">
                       <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-[#080d17]/70 text-[#38bdf8]">
                         <Icon size={16} aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowRight, ArrowUpRight, CheckCircle2, X } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
@@ -23,19 +23,25 @@ function isProfileUrl(url) {
 
 function ProjectModal({ project, copy, onClose }) {
   const { t } = useLanguage()
+  const onCloseRef = useRef(onClose)
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!project) return
+    const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') onCloseRef.current()
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [project, onClose])
+  }, [project])
 
   if (!project) return null
 

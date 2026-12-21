@@ -8,8 +8,12 @@ const LANGUAGE_DOCUMENT_CODES = { en: 'en', km: 'km' }
 const translations = { en, km }
 
 function getInitialLanguage() {
-  const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY)
-  return stored === 'km' || stored === 'en' ? stored : 'en'
+  try {
+    const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY)
+    return stored === 'km' || stored === 'en' ? stored : 'en'
+  } catch {
+    return 'en'
+  }
 }
 
 function getValue(dictionary, path) {
@@ -25,7 +29,11 @@ export function LanguageProvider({ children }) {
       language === 'km'
         ? 'Sum Panha — អ្នកអភិវឌ្ឍ Backend និង Full-Stack'
         : 'Sum Panha — Backend & Full-Stack Developer'
-    localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
+    } catch {
+      // Ignore restricted storage errors in private browsing
+    }
   }, [language])
 
   const setLanguageWithValidation = (nextLanguage) => {

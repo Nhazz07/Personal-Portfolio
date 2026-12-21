@@ -175,14 +175,11 @@ This development page is not included in the production build.
 
 ## Spirit Portal
 
-The About section includes a Gin Ichimaru portrait with cyan orbital rings.
-Click **Enter anime mode** to open the animated character card. Close it with
-Escape, the close button, the return button, or a click outside the card.
-The native modal keeps background content inactive, locks page scrolling, and
-returns keyboard focus to the portrait when closed. Motion follows the visitor's
-reduced-motion preference; all interface copy is available in English and Khmer.
+The About section includes an interactive anime portal featuring six inspiring characters — **Gin Ichimaru** (*Bleach*), **Naruto Uzumaki** (*Naruto*), **Senku Ishigami** (*Dr. STONE*), **William James Moriarty** (*Moriarty the Patriot*), **Kit Church** (*Love Through a Prism*), and **Ichigo Kurosaki** (*Bleach*) — each with its own color theme, full-size uncropped card artwork display, and bespoke live animation. Click **Enter anime mode** to open the 3D holographic character card deck. Navigate with the character dock, arrow buttons, keyboard (`ArrowLeft`/`ArrowRight`, `1`–`6`), or mobile touch swipes, and close with Escape, the close button, the return button, or clicking outside the card. The native modal locks page scrolling, traps keyboard focus, honors `prefers-reduced-motion`, and supports both English and Khmer.
 
 - Component and dialog: `src/components/About/SpiritPortal.jsx`
+- Per-character animations: `src/components/About/CharacterCardFX.jsx`
+- Character registry & themes: `src/data/animeCharacters.js`
 - Portal and responsive dialog styles: `src/components/About/SpiritPortal.css`
-- Artwork: `src/assets/images/gin.jpg`
+- Artwork: `src/assets/images/{gin,naruto,senku,moriarty,ichigo}.jpg`, `src/assets/images/kit.png`
 - Text: `spirit` in `src/translations/en.js` and `src/translations/km.js`

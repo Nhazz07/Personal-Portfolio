@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowDownRight, Check, Copy, Eye, FileDown } from 'lucide-react'
 import Resume from '../../assets/resume/SUMPANHA.pdf'
@@ -11,12 +11,24 @@ function AboutSection({ onJumpToProjects }) {
   const { t } = useLanguage()
   const [isResumeOpen, setIsResumeOpen] = useState(false)
   const [copied, setCopied] = useState(false)
+  const copyTimerRef = useRef(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current)
+    }
+  }, [])
+
+  const scheduleCopiedReset = () => {
+    setCopied(true)
+    if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current)
+    copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800)
+  }
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
+      scheduleCopiedReset()
     } catch {
       const input = document.createElement('input')
       input.value = CONTACT_EMAIL
@@ -24,8 +36,7 @@ function AboutSection({ onJumpToProjects }) {
       input.select()
       document.execCommand('copy')
       document.body.removeChild(input)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1800)
+      scheduleCopiedReset()
     }
   }
 
