@@ -1,6 +1,8 @@
 import {
   ArrowRight,
+  BookOpen,
   Database,
+  GraduationCap,
   Layers,
   Server,
   ShieldCheck,
@@ -9,11 +11,52 @@ import {
   Users,
 } from 'lucide-react'
 
+function EdunityVisual() {
+  const pillars = [
+    { label: 'COURSES', value: 'Free', tone: 'text-[#67e8f9]' },
+    { label: 'STUDY HUB', value: 'Open', tone: 'text-[#38bdf8]' },
+    { label: 'ACCESS', value: '100%', tone: 'text-white' },
+  ]
+  return (
+    <div className="relative flex h-full w-full flex-col justify-between bg-[#080d17] p-4 text-[#f1f5f9]">
+      <div className="flex items-center justify-between font-mono text-[10px]">
+        <span className="flex items-center gap-1.5 font-semibold text-[#67e8f9]">
+          <GraduationCap size={13} /> EDUNITY · REANCIRCLE
+        </span>
+        <span className="rounded-full border border-[#38bdf8]/40 bg-[#2563eb]/20 px-2 py-0.5 text-[9px] text-[#bae6fd]">
+          Free Forever
+        </span>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2">
+        {pillars.map((item) => (
+          <div
+            key={item.label}
+            className="rounded-lg border border-white/10 bg-white/[0.04] p-2"
+          >
+            <p className="font-mono text-[8px] text-slate-400">{item.label}</p>
+            <p className={`mt-0.5 font-display text-xs font-semibold ${item.tone}`}>
+              {item.value}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="flex items-center justify-between font-mono text-[9px] text-slate-400">
+        <span className="inline-flex items-center gap-1 text-slate-300">
+          <BookOpen size={10} className="text-[#38bdf8]" /> Learn Everything Free
+        </span>
+        <span className="text-[#67e8f9]">Student Community</span>
+      </div>
+    </div>
+  )
+}
+
 function BankApiVisual() {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between bg-[#0c0e1a] p-4 text-[#edeffc]">
-      <div className="flex items-center justify-between font-mono text-[10px] text-[#8b8fa8]">
-        <span className="flex items-center gap-1.5 text-[#34d399]">
+    <div className="relative flex h-full w-full flex-col justify-between bg-[#080d17] p-4 text-[#f1f5f9]">
+      <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
+        <span className="flex items-center gap-1.5 text-[#67e8f9]">
           <ShieldCheck size={12} /> CORE BANKING FLOW
         </span>
         <span>Java · OOP</span>
@@ -22,28 +65,28 @@ function BankApiVisual() {
       <div className="flex items-center justify-between gap-1.5 px-0.5">
         <div className="flex flex-col items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2 text-center">
           <Users size={13} className="text-[#60a5fa]" />
-          <span className="font-mono text-[9px] text-[#cbd5e1]">Account</span>
+          <span className="font-mono text-[9px] text-slate-300">Account</span>
         </div>
 
-        <ArrowRight size={12} className="shrink-0 text-[#4f6bff]" />
+        <ArrowRight size={12} className="shrink-0 text-[#3b82f6]" />
 
-        <div className="flex flex-col items-center gap-1 rounded-lg border border-[#4f6bff]/45 bg-[#4f6bff]/15 px-2.5 py-2 text-center">
-          <Server size={13} className="text-[#a78bfa]" />
+        <div className="flex flex-col items-center gap-1 rounded-lg border border-[#38bdf8]/45 bg-[#2563eb]/20 px-2.5 py-2 text-center">
+          <Server size={13} className="text-[#67e8f9]" />
           <span className="font-mono text-[9px] font-medium text-white">Ledger API</span>
         </div>
 
-        <ArrowRight size={12} className="shrink-0 text-[#9b5cff]" />
+        <ArrowRight size={12} className="shrink-0 text-[#38bdf8]" />
 
         <div className="flex flex-col items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-2.5 py-2 text-center">
-          <Database size={13} className="text-[#34d399]" />
-          <span className="font-mono text-[9px] text-[#cbd5e1]">History</span>
+          <Database size={13} className="text-[#60a5fa]" />
+          <span className="font-mono text-[9px] text-slate-300">Oracle DB</span>
         </div>
       </div>
 
       <div className="flex items-center gap-1.5 font-mono text-[9px]">
-        <span className="rounded bg-[#10b981]/15 px-1.5 py-0.5 text-[#34d399]">DEPOSIT</span>
-        <span className="rounded bg-[#4f6bff]/15 px-1.5 py-0.5 text-[#93c5fd]">WITHDRAW</span>
-        <span className="rounded bg-[#9b5cff]/15 px-1.5 py-0.5 text-[#d8b4fe]">TRANSFER</span>
+        <span className="rounded bg-[#67e8f9]/15 px-1.5 py-0.5 text-[#67e8f9]">DEPOSIT</span>
+        <span className="rounded bg-[#2563eb]/25 px-1.5 py-0.5 text-[#93c5fd]">WITHDRAW</span>
+        <span className="rounded bg-[#38bdf8]/18 px-1.5 py-0.5 text-[#bae6fd]">TRANSFER</span>
       </div>
     </div>
   )
@@ -51,17 +94,17 @@ function BankApiVisual() {
 
 function EcommerceVisual() {
   const products = [
-    { name: 'Hoodie Pro', price: '$29', accent: 'from-[#4f6bff]/40 to-[#9b5cff]/40' },
-    { name: 'Keycap Set', price: '$18', accent: 'from-[#10b981]/35 to-[#4f6bff]/35' },
-    { name: 'Desk Mat', price: '$14', accent: 'from-[#9b5cff]/40 to-[#ec4899]/30' },
+    { name: 'Hoodie Pro', price: '$29', accent: 'from-[#2563eb]/45 to-[#38bdf8]/40' },
+    { name: 'Keycap Set', price: '$18', accent: 'from-[#0284c7]/45 to-[#67e8f9]/35' },
+    { name: 'Desk Mat', price: '$14', accent: 'from-[#1d4ed8]/45 to-[#38bdf8]/35' },
   ]
   return (
-    <div className="relative flex h-full w-full flex-col justify-between bg-[#0c0e1a] p-4 text-[#edeffc]">
+    <div className="relative flex h-full w-full flex-col justify-between bg-[#080d17] p-4 text-[#f1f5f9]">
       <div className="flex items-center justify-between font-mono text-[10px]">
-        <span className="flex items-center gap-1.5 text-[#edeffc]">
-          <ShoppingBag size={12} className="text-[#a78bfa]" /> Full-Stack Store
+        <span className="flex items-center gap-1.5 text-slate-100">
+          <ShoppingBag size={12} className="text-[#38bdf8]" /> Full-Stack Store
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-[#4f6bff]/20 px-2 py-0.5 text-[9px] text-[#93c5fd]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[#2563eb]/25 px-2 py-0.5 text-[9px] text-[#93c5fd]">
           <ShoppingCart size={10} /> Cart (3)
         </span>
       </div>
@@ -73,58 +116,19 @@ function EcommerceVisual() {
             className="rounded-lg border border-white/10 bg-white/[0.03] p-1.5"
           >
             <div className={`h-7 w-full rounded bg-linear-to-br ${item.accent}`} />
-            <p className="mt-1 truncate font-mono text-[8px] text-[#cbd5e1]">
+            <p className="mt-1 truncate font-mono text-[8px] text-slate-300">
               {item.name}
             </p>
-            <p className="font-mono text-[8.5px] font-semibold text-[#34d399]">
+            <p className="font-mono text-[8.5px] font-semibold text-[#67e8f9]">
               {item.price}
             </p>
           </div>
         ))}
       </div>
 
-      <div className="flex items-center justify-between font-mono text-[9px] text-[#8b8fa8]">
+      <div className="flex items-center justify-between font-mono text-[9px] text-slate-400">
         <span>Catalog · Cart · Checkout</span>
-        <span className="text-[#34d399]">REST + SQL</span>
-      </div>
-    </div>
-  )
-}
-
-function DashboardVisual() {
-  const bars = [42, 68, 52, 85, 74, 96, 62]
-  return (
-    <div className="relative flex h-full w-full flex-col justify-between bg-[#0c0e1a] p-4 text-[#edeffc]">
-      <div className="flex items-center justify-between font-mono text-[10px]">
-        <span className="text-[#edeffc]">Anteiku Admin</span>
-        <span className="rounded bg-[#10b981]/15 px-1.5 py-0.5 text-[9px] text-[#34d399]">
-          1688 Sync
-        </span>
-      </div>
-
-      <div className="grid grid-cols-3 gap-2">
-        <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2">
-          <p className="font-mono text-[8px] text-[#8b8fa8]">ORDERS</p>
-          <p className="mt-0.5 font-display text-xs font-semibold text-white">128</p>
-        </div>
-        <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2">
-          <p className="font-mono text-[8px] text-[#8b8fa8]">STOCK</p>
-          <p className="mt-0.5 font-display text-xs font-semibold text-[#34d399]">340</p>
-        </div>
-        <div className="rounded-lg border border-white/10 bg-white/[0.03] p-2">
-          <p className="font-mono text-[8px] text-[#8b8fa8]">PENDING</p>
-          <p className="mt-0.5 font-display text-xs font-semibold text-[#a78bfa]">14</p>
-        </div>
-      </div>
-
-      <div className="flex h-9 items-end gap-1.5 rounded-lg border border-white/5 bg-white/[0.02] px-2.5 py-1.5">
-        {bars.map((height, i) => (
-          <div
-            key={i}
-            className="flex-1 rounded-t bg-linear-to-t from-[#4f6bff] to-[#9b5cff] opacity-85"
-            style={{ height: `${height}%` }}
-          />
-        ))}
+        <span className="text-[#67e8f9]">REST + SQL</span>
       </div>
     </div>
   )
@@ -132,8 +136,8 @@ function DashboardVisual() {
 
 function HotelErdVisual() {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between bg-[#0c0e1a] p-4 text-[#edeffc]">
-      <div className="flex items-center justify-between font-mono text-[10px] text-[#8b8fa8]">
+    <div className="relative flex h-full w-full flex-col justify-between bg-[#080d17] p-4 text-[#f1f5f9]">
+      <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
         <span className="flex items-center gap-1.5 text-[#60a5fa]">
           <Database size={12} /> MYSQL SCHEMA (3NF)
         </span>
@@ -142,27 +146,27 @@ function HotelErdVisual() {
 
       <div className="grid grid-cols-3 items-center gap-1.5 font-mono text-[8.5px]">
         <div className="rounded-lg border border-white/10 bg-white/[0.04] p-2">
-          <div className="border-b border-white/10 pb-1 font-semibold text-[#34d399]">guests</div>
-          <div className="mt-1 text-[#94a3b8]">PK guest_id</div>
-          <div className="text-[#94a3b8]">full_name</div>
+          <div className="border-b border-white/10 pb-1 font-semibold text-[#67e8f9]">guests</div>
+          <div className="mt-1 text-slate-400">PK guest_id</div>
+          <div className="text-slate-400">full_name</div>
         </div>
 
-        <div className="rounded-lg border border-[#9b5cff]/40 bg-[#9b5cff]/12 p-2">
-          <div className="border-b border-white/10 pb-1 font-semibold text-[#d8b4fe]">bookings</div>
-          <div className="mt-1 text-[#cbd5e1]">FK guest_id</div>
-          <div className="text-[#cbd5e1]">FK room_id</div>
+        <div className="rounded-lg border border-[#38bdf8]/45 bg-[#2563eb]/18 p-2">
+          <div className="border-b border-white/10 pb-1 font-semibold text-[#93c5fd]">bookings</div>
+          <div className="mt-1 text-slate-200">FK guest_id</div>
+          <div className="text-slate-200">FK room_id</div>
         </div>
 
         <div className="rounded-lg border border-white/10 bg-white/[0.04] p-2">
           <div className="border-b border-white/10 pb-1 font-semibold text-[#60a5fa]">rooms</div>
-          <div className="mt-1 text-[#94a3b8]">PK room_id</div>
-          <div className="text-[#94a3b8]">price_night</div>
+          <div className="mt-1 text-slate-400">PK room_id</div>
+          <div className="text-slate-400">price_night</div>
         </div>
       </div>
 
-      <div className="flex items-center justify-between font-mono text-[9px] text-[#8b8fa8]">
+      <div className="flex items-center justify-between font-mono text-[9px] text-slate-400">
         <span>1:N Foreign Keys</span>
-        <span className="text-[#34d399]">Normalized SQL</span>
+        <span className="text-[#67e8f9]">Normalized SQL</span>
       </div>
     </div>
   )
@@ -175,12 +179,12 @@ function StudentUiVisual() {
     { id: 'SE-03', name: 'Srey P.', status: 'Enrolled' },
   ]
   return (
-    <div className="relative flex h-full w-full flex-col justify-between bg-[#0c0e1a] p-4 text-[#edeffc]">
+    <div className="relative flex h-full w-full flex-col justify-between bg-[#080d17] p-4 text-[#f1f5f9]">
       <div className="flex items-center justify-between font-mono text-[10px]">
-        <span className="flex items-center gap-1.5 text-[#a78bfa]">
+        <span className="flex items-center gap-1.5 text-[#38bdf8]">
           <Layers size={12} /> Student Directory
         </span>
-        <span className="text-[#8b8fa8]">React UI</span>
+        <span className="text-slate-400">React UI</span>
       </div>
 
       <div className="space-y-1.5">
@@ -191,9 +195,9 @@ function StudentUiVisual() {
           >
             <div className="flex items-center gap-2">
               <span className="text-[#60a5fa]">{row.id}</span>
-              <span className="text-[#e2e8f0]">{row.name}</span>
+              <span className="text-slate-200">{row.name}</span>
             </div>
-            <span className="rounded bg-[#10b981]/15 px-1.5 py-0.5 text-[8.5px] text-[#34d399]">
+            <span className="rounded bg-[#38bdf8]/15 px-1.5 py-0.5 text-[8.5px] text-[#67e8f9]">
               {row.status}
             </span>
           </div>
@@ -216,12 +220,12 @@ function ProjectVisual({ visual, image, alt }) {
   }
 
   switch (visual) {
+    case 'edunity':
+      return <EdunityVisual />
     case 'bank-api':
       return <BankApiVisual />
     case 'ecommerce':
       return <EcommerceVisual />
-    case 'dashboard':
-      return <DashboardVisual />
     case 'hotel-erd':
       return <HotelErdVisual />
     case 'student-ui':

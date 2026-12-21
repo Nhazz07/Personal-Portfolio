@@ -1,29 +1,36 @@
+import { ArrowUp } from 'lucide-react'
 import { NAV_LINKS } from '../../constants/navLinks'
-import { SOCIAL_LINKS } from '../../data/social'
 import { useLanguage } from '../../hooks/useLanguage'
 
 function Footer() {
   const { t } = useLanguage()
   const year = new Date().getFullYear()
 
+  const handleBackToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
-    <footer className="border-t border-border px-6 py-10">
-      <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
-        <div>
-          <a href="#top" className="font-display text-base font-bold tracking-tight text-mist">
-            Sum Panha<span className="text-gradient">.</span>
+    <footer className="border-t border-white/10 bg-[#070b14]/80 px-6 py-8 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+        <div className="flex flex-col items-center gap-1 sm:items-start">
+          <a
+            href="#home"
+            className="font-display text-base font-bold tracking-tight text-white"
+          >
+            Sum Panha<span className="text-[#38bdf8]">.</span>
           </a>
-          <p className="mt-1.5 max-w-xs text-xs text-mist-muted">
-            {t('footer.description')}
+          <p className="font-mono text-[11px] text-slate-400">
+            © {year} {t('footer.rights')}
           </p>
         </div>
 
-        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:flex-nowrap">
+        <ul className="flex flex-wrap items-center justify-center gap-5">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="text-xs text-mist-muted transition-colors hover:text-mist"
+                className="text-xs font-medium text-slate-400 transition-colors hover:text-[#67e8f9]"
               >
                 {t(`nav.${link.key}`)}
               </a>
@@ -31,26 +38,15 @@ function Footer() {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2.5">
-          {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
-            <a
-              key={label}
-              href={href}
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noreferrer' : undefined}
-              aria-label={label}
-              title={label}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-border text-mist-muted transition-colors hover:border-violet/45 hover:text-mist"
-            >
-              <Icon size={13} aria-hidden="true" />
-            </a>
-          ))}
-        </div>
+        <button
+          type="button"
+          onClick={handleBackToTop}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] font-medium text-slate-300 transition-colors hover:border-[#38bdf8]/50 hover:text-[#67e8f9]"
+        >
+          <span>{t('footer.backToTop')}</span>
+          <ArrowUp size={12} aria-hidden="true" />
+        </button>
       </div>
-
-      <p className="mt-8 text-center font-mono text-[11px] text-mist-faint">
-        © {year} Sum Panha · {t('footer.builtWith')}
-      </p>
     </footer>
   )
 }

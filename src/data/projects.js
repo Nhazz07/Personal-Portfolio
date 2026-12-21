@@ -1,9 +1,24 @@
-import { image } from 'framer-motion/client';
-import ReiatsuImage from '../assets/images/Reiatsu.webp';
-import SolarSystem from "../assets/images/solar.png"
+import ReiatsuImage from '../assets/images/Reiatsu.webp'
+import SolarSystem from '../assets/images/solar.png'
+
 export const PROJECT_CATEGORIES = ['all', 'backend', 'fullstack', 'frontend']
 
 export const PROJECTS = [
+  {
+    id: 'edunity',
+    category: 'fullstack',
+    year: '2026',
+    status: 'live',
+    visual: 'edunity',
+    detailLabelKey: 'details',
+    tech: ['React', 'JavaScript', 'Tailwind CSS'],
+    github: 'https://github.com/Nhazz07/ReanCircle-Community',
+    demo: 'https://rean-circle-community.vercel.app/',
+    docs: null,
+    image: null,
+    architecture: ['Student Portal', 'Free Lessons', 'Community Hub', 'Vercel Edge'],
+    endpoints: null,
+  },
   {
     id: 'bank-system',
     category: 'backend',
@@ -41,6 +56,21 @@ export const PROJECTS = [
       { method: 'POST', path: '/api/v1/cart/items' },
       { method: 'POST', path: '/api/v1/orders/checkout' },
     ],
+  },
+  {
+    id: 'solar-system',
+    category: 'frontend',
+    year: '2025',
+    status: 'live',
+    visual: 'image',
+    detailLabelKey: 'details',
+    tech: ['React', 'JavaScript', 'Tailwind CSS'],
+    github: null,
+    demo: 'https://solar-system-tzrr.vercel.app/',
+    docs: null,
+    image: SolarSystem,
+    architecture: ['Solar Overview', '3D Model', 'Learning', 'Quizzes'],
+    endpoints: null,
   },
   {
     id: 'reiatsu',
@@ -81,25 +111,6 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'anteiku-dashboard',
-    category: 'fullstack',
-    year: '2025',
-    status: 'inProgress',
-    visual: 'dashboard',
-    detailLabelKey: 'details',
-    tech: ['React', 'JavaScript', 'Tailwind CSS'],
-    github: null,
-    demo: null,
-    docs: null,
-    image: null,
-    architecture: ['1688 Sourcing', 'Inventory State', 'Order Pipeline', 'Admin UI'],
-    endpoints: [
-      { method: 'GET', path: '/api/inventory/stock' },
-      { method: 'POST', path: '/api/orders/sync' },
-      { method: 'PUT', path: '/api/products/{id}' },
-    ],
-  },
-  {
     id: 'student-system',
     category: 'frontend',
     year: '2025',
@@ -118,20 +129,4 @@ export const PROJECTS = [
       { method: 'GET', path: '/api/attendance/summary' },
     ],
   },
-
-   {
-    id: 'solar-system',
-    category: 'frontend',
-    year: '2025',
-    status: 'live',
-    visual: 'image',
-    detailLabelKey: 'details',
-    tech: ['React', 'JavaScript', 'Tailwind CSS'],
-    github: 'https://github.com/Nhazz07/solarSystem',
-    demo: 'https://solar-system-tzrr.vercel.app/',
-    docs: null,
-    image: SolarSystem,
-    architecture: ['Solar Overview', '3D Model', 'Learning', 'Quizzes'],
-    endpoints: null,
-  }
 ]

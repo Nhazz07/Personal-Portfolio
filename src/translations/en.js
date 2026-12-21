@@ -1,15 +1,12 @@
 const en = {
   nav: {
-    location: 'Phnom Penh',
-    projects: 'Projects',
-    skills: 'Skills',
-    experience: 'Experience',
-    repos: 'Repos',
+    home: 'Home',
+    about: 'About',
+    portfolio: 'Portfolio',
     contact: 'Contact',
-    talk: "Let's talk",
   },
   language: {
-    english: 'English',
+    english: 'EN',
     khmer: 'ខ្មែរ',
     switchToEnglish: 'Switch to English',
     switchToKhmer: 'Switch to Khmer',
@@ -17,38 +14,112 @@ const en = {
   accessibility: {
     closeMenu: 'Close menu',
     openMenu: 'Open menu',
-    switchToLight: 'Switch to light theme',
-    switchToDark: 'Switch to dark theme',
     scrollToTop: 'Scroll back to top',
     closeModal: 'Close dialog',
     downloadResume: 'Download resume PDF',
   },
   hero: {
-    status: 'Available for banking backend internships',
-    role: 'Java & Spring Boot Backend · Full-Stack Developer',
-    intro:
-      'Year 3 Software Engineering student at Limkokwing University in Phnom Penh. I build REST APIs with Java, Spring Boot & MySQL, full-stack e-commerce web apps with React, and run Anteiku Shop outside class.',
-    resume: 'Resume (PDF)',
+    badge: 'Available for banking backend internships',
+    kicker: 'Phnom Penh, Cambodia · Software Engineering',
+    titleLine1: 'Building reliable',
+    titleAccent: 'backend systems',
+    titleLine2: '& clean web experiences.',
+    subtitle: 'Sum Panha — Java, Spring Boot, Oracle/MySQL & React Developer.',
+    scrollHint: 'Scroll to explore',
+  },
+  about: {
+    hi: "Hi, I'm",
+    name: 'Sum Panha',
+    role: 'Backend & Full-Stack Developer',
+    viewCv: 'View CV',
+    viewProjects: 'View Projects',
     downloadPdf: 'Download PDF',
     openInNewTab: 'Open in New Tab',
     resumeModalTitle: 'Sum Panha — Resume (PDF)',
-    viewProjects: 'Selected Work',
-    imageAlt: 'Sum Panha portrait',
-    cardSubtitle: 'Software Engineering · Limkokwing University.',
-    available: 'Available',
+    mangaAlt: 'Sum Panha browsing manga shelves',
+    bio:
+      'As a Year 2 Software Engineering student at Limkokwing University in Phnom Penh, I focus on building reliable backend APIs with Java, Spring Boot, Oracle & MySQL alongside clean React web applications — and founded Edunity, a free learning platform where students can learn everything for free.',
     copy: 'Copy',
     copied: 'Copied',
-    facts: [
-      { label: 'University', value: 'Limkokwing (2024–2028)' },
-      { label: 'Target Role', value: 'Banking Backend Intern' },
-      { label: 'Venture', value: 'Founder, Anteiku Shop' },
-      { label: 'Location', value: 'Phnom Penh, KH' },
+  },
+  spirit: {
+    caption: 'Another side of me',
+    enter: 'Enter anime mode',
+    mode: 'Spirit mode',
+    eyebrow: 'Behind the code',
+    title: 'A little anime.',
+    titleAccent: 'A lot of imagination.',
+    description: 'The same curiosity that pulls me into a good story keeps me building something new. Here’s a little of my anime side, featuring Gin Ichimaru.',
+    portraitAlt: 'Gin Ichimaru from Bleach',
+    back: 'Back to my world',
+  },
+  timeline: {
+    educationTitle: 'Education',
+    experienceTitle: 'Experience',
+    seeProjects: 'Related projects',
+    education: [
+      {
+        school: 'Limkokwing University',
+        program: 'Bachelor of Software Engineering',
+        detail: 'OOP, Data Structures, Relational Databases & System Design',
+        period: '2024 – 2028',
+      },
+      {
+        school: 'Krou Yeung School',
+        program: 'High School Diploma (Bac II)',
+        detail: 'Graduated with National Exam Grade B',
+        period: '2023 – 2024',
+      },
+    ],
+    experience: [
+      {
+        org: 'Java & Spring Boot Projects',
+        role: 'Backend Developer',
+        detail: 'REST APIs, JWT auth, Oracle/MySQL ledgers & layered architecture',
+        period: '2026 – Present',
+        projectCategory: 'backend',
+      },
+      {
+        org: 'Edunity',
+        role: 'Founder & Lead Developer',
+        detail: 'Founded a free student learning platform & community where students can learn everything for free',
+        period: '2025 – Present',
+        projectCategory: 'fullstack',
+      },
+      {
+        org: 'Limkokwing & Independent Builds',
+        role: 'Full-Stack Developer',
+        detail: 'Interactive React UIs, full-stack e-commerce & relational DBs',
+        period: '2024 – Present',
+        projectCategory: 'all',
+      },
     ],
   },
+  folders: {
+    eyebrow: 'Explore My Archive',
+    hint: 'Hover to peek inside · Click any folder to jump down',
+    items: [
+      {
+        id: 'projects',
+        label: 'Projects',
+        count: '7 builds',
+      },
+      {
+        id: 'skills',
+        label: 'Skills & GitHub',
+        count: '23 tools · live stats',
+      },
+    ],
+  },
+  portfolio: {
+    title: 'Portfolio',
+    subtitle: 'Selected software builds, backend architecture, and my live engineering stack.',
+    tabs: {
+      projects: 'Projects',
+      skills: 'Skills & GitHub',
+    },
+  },
   projects: {
-    eyebrow: 'Selected Work',
-    title: 'Featured Projects',
-    subtitle: 'Backend APIs, full-stack e-commerce builds, and relational databases — click any card for architecture details.',
     code: 'Code',
     liveDemo: 'Live',
     apiDocs: 'API Docs',
@@ -74,10 +145,20 @@ const en = {
       inProgress: 'WIP',
     },
     items: {
+      edunity: {
+        title: 'Edunity',
+        description:
+          'A free student learning website and community I founded so students can explore courses, study resources, and learn everything for free.',
+        highlights: [
+          'Founded to make quality learning resources freely accessible for every student',
+          'Open community learning hub built around structured study resources and collaboration',
+          'Deployed live on Vercel with open-source codebase maintained on GitHub (ReanCircle-Community)',
+        ],
+      },
       'bank-system': {
         title: 'Bank Management System',
         description:
-          'Core banking accounts, deposits, transfers & transaction ledger built in Java as groundwork for Spring Boot banking services.',
+          'Core banking accounts, deposits, transfers & transaction ledger built in Java as groundwork for Spring Boot & Oracle banking services.',
         highlights: [
           'Account validation and transfer logic designed around ACID balance integrity',
           'Structured transaction ledger keeping an auditable deposit/withdrawal history',
@@ -92,6 +173,16 @@ const en = {
           'End-to-end flow connecting responsive storefront views to a relational database',
           'Authentication, cart state persistence, and structured order checkout workflow',
           'RESTful product, inventory, and order APIs with explicit error handling',
+        ],
+      },
+      'solar-system': {
+        title: 'Solar Overview System',
+        description:
+          'Interactive visualization exploring planetary orbits, celestial bodies, and real-time solar system telemetry.',
+        highlights: [
+          'Interactive orbital simulations with adjustable playback speeds and zoom controls',
+          'Detailed planetary profiles covering mass, atmospheric composition, and moon counts',
+          'Responsive dark-mode UI designed for smooth exploration across desktop and mobile',
         ],
       },
       reiatsu: {
@@ -114,16 +205,6 @@ const en = {
           'Parameterized SQL queries designed to prevent overlapping booking dates',
         ],
       },
-      'anteiku-dashboard': {
-        title: 'Anteiku Shop Dashboard',
-        description:
-          'Internal admin tool built for my anime merch store to track stock levels, customer orders, and 1688.com sourcing.',
-        highlights: [
-          'Single view for order status, stock counts, and restock thresholds',
-          'Workflow tailored to 1688.com supplier imports and local KHR/USD pricing',
-          'Modular React components ready to hook into a persistent backend API',
-        ],
-      },
       'student-system': {
         title: 'Student Management UI',
         description:
@@ -134,23 +215,9 @@ const en = {
           'Clean API client layer structured for a Spring Boot backend',
         ],
       },
-
-      'solar-system': {
-  title: 'Solar Overview System',
-  description:
-    'Interactive visualization exploring planetary orbits, celestial bodies, and real-time solar system telemetry.',
-  highlights: [
-    'Interactive orbital simulations with adjustable playback speeds and zoom controls',
-    'Detailed planetary profiles covering mass, atmospheric composition, and moon counts',
-    'Responsive dark-mode UI designed for smooth exploration across desktop and mobile',
-  ],
-},
     },
   },
   skills: {
-    eyebrow: 'Technical Stack',
-    title: 'Tools I build with',
-    subtitle: 'Organized by layer so you can scan my backend, database, frontend, and DevOps stack quickly.',
     categories: {
       backend: 'Backend & Databases',
       frontend: 'Frontend',
@@ -158,68 +225,45 @@ const en = {
       core: 'Core Languages & VCS',
     },
   },
-  experience: {
-    eyebrow: 'Experience & Education',
-    openFor: 'Open for',
-    viewProjects: 'See related projects',
-    availability: ['Backend Internship', 'Junior Developer', 'Freelance'],
-    rows: [
-      {
-        period: '2026 — Now',
-        title: 'Backend Developer',
-        subtitle: 'Java & Spring Boot REST APIs, MySQL/PostgreSQL, auth & layered architecture',
-        projectCategory: 'backend',
-      },
-      {
-        period: '2024 — Now',
-        title: 'Founder, Anteiku Shop',
-        subtitle: 'Anime merch e-commerce ops, 1688.com sourcing, fulfillment & internal React tooling',
-        projectCategory: 'fullstack',
-      },
-      {
-        period: '2024 — 2028',
-        title: 'B.Sc. Software Engineering',
-        subtitle: 'Limkokwing University, Phnom Penh — OOP, Data Structures & Databases',
-        projectCategory: 'all',
-      },
-      {
-        period: '2023 — 2024',
-        title: 'High School Diploma (Bac II — Grade B)',
-        subtitle: 'Krou Yeung School',
-        projectCategory: null,
-      },
-    ],
-  },
   repos: {
-    eyebrow: 'GitHub Activity & Repos',
+    title: 'GitHub Activity & Repos',
+    active: 'Active',
     viewAll: 'All repos',
     updated: 'Updated',
     emptyDesc: 'Source repository on GitHub',
-    active: 'Active',
     contributions: 'contributions in the last year',
     recentGraph: 'Recent contribution graph',
   },
   contact: {
-    eyebrow: 'Contact',
-    title: "Let's talk",
-    note:
-      'Looking for a Java & Spring Boot backend or full-stack intern in Phnom Penh? Email me directly or drop a quick note here — I reply fast.',
-    nameLabel: 'Name',
-    emailLabel: 'Email',
-    messageLabel: 'Message',
-    name: 'Your name',
-    email: 'you@company.com',
-    message: 'Role, internship timeline, or project details...',
-    send: 'Send message',
+    eyebrow: 'Get in Touch',
+    title: 'Contact & Guestbook',
+    subtitle: 'Send me an email directly about internships or projects, or leave a quick note in the guestbook.',
+    formTitle: 'Send a Message',
+    nameLabel: 'Your Name',
+    emailLabel: 'Your Email',
+    messageLabel: 'Your Message',
+    namePlaceholder: 'Enter your name',
+    emailPlaceholder: 'you@company.com',
+    messagePlaceholder: 'Tell me about the internship, role, or project...',
+    send: 'Send Message',
     sending: 'Sending...',
-    success: 'Message sent. Thanks for reaching out — I will get back to you soon.',
+    success: 'Message sent! Thanks for reaching out — I will reply promptly.',
     error: 'Could not send message right now. Please email sumpanha1460@gmail.com directly.',
+    findMe: 'Find Me',
     copy: 'Copy',
     copied: 'Copied!',
+    guestbookTitle: 'Leave a Comment',
+    guestbookList: 'Comments',
+    commentName: 'Name',
+    commentNamePlaceholder: 'Your name or handle',
+    commentBody: 'Comment',
+    commentPlaceholder: 'Write a quick note, feedback, or say hi...',
+    postComment: 'Post Comment',
+    justNow: 'Just now',
   },
   footer: {
-    description: 'Software Engineering student building Java & Spring Boot backends and full-stack web apps.',
-    builtWith: 'Phnom Penh, Cambodia.',
+    rights: 'Sum Panha · Phnom Penh, Cambodia.',
+    backToTop: 'Back to top',
   },
 }
 

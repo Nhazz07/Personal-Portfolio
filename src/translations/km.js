@@ -1,15 +1,12 @@
 const km = {
   nav: {
-    location: 'ភ្នំពេញ',
-    projects: 'គម្រោង',
-    skills: 'ជំនាញ',
-    experience: 'បទពិសោធន៍',
-    repos: 'Repos',
+    home: 'ទំព័រដើម',
+    about: 'អំពីខ្ញុំ',
+    portfolio: 'ស្នាដៃ',
     contact: 'ទំនាក់ទំនង',
-    talk: 'មកជជែកគ្នា',
   },
   language: {
-    english: 'English',
+    english: 'EN',
     khmer: 'ខ្មែរ',
     switchToEnglish: 'ប្តូរទៅភាសាអង់គ្លេស',
     switchToKhmer: 'ប្តូរទៅភាសាខ្មែរ',
@@ -17,38 +14,112 @@ const km = {
   accessibility: {
     closeMenu: 'បិទម៉ឺនុយ',
     openMenu: 'បើកម៉ឺនុយ',
-    switchToLight: 'ប្តូរទៅរូបរាងភ្លឺ',
-    switchToDark: 'ប្តូរទៅរូបរាងងងឹត',
     scrollToTop: 'ត្រឡប់ទៅខាងលើ',
     closeModal: 'បិទផ្ទាំង',
     downloadResume: 'ទាញយកប្រវត្តិរូប PDF',
   },
   hero: {
-    status: 'អាចទទួលឱកាសហាត់ការ Backend វិស័យធនាគារ',
-    role: 'អ្នកអភិវឌ្ឍ Backend (Java & Spring Boot) · Full-Stack',
-    intro:
-      'និស្សិតវិស្វកម្មសូហ្វវែរឆ្នាំទី 3 នៅសាកលវិទ្យាល័យ Limkokwing រាជធានីភ្នំពេញ។ ខ្ញុំបង្កើត REST API ដោយ Java, Spring Boot និង MySQL រួមទាំងគេហទំព័រ E-Commerce Full-Stack ដោយ React និងគ្រប់គ្រងហាង Anteiku Shop ក្រៅម៉ោងសិក្សា។',
-    resume: 'ប្រវត្តិរូប (PDF)',
+    badge: 'អាចទទួលឱកាសហាត់ការ Backend វិស័យធនាគារ',
+    kicker: 'ភ្នំពេញ, កម្ពុជា · វិស្វកម្មសូហ្វវែរ',
+    titleLine1: 'បង្កើតប្រព័ន្ធ',
+    titleAccent: 'Backend រឹងមាំ',
+    titleLine2: 'និងបទពិសោធន៍ Web ស្អាត។',
+    subtitle: 'Sum Panha — អ្នកអភិវឌ្ឍ Java, Spring Boot, Oracle/MySQL និង React។',
+    scrollHint: 'អូសចុះក្រោមដើម្បីស្វែងយល់',
+  },
+  about: {
+    hi: 'សួស្តី ខ្ញុំឈ្មោះ',
+    name: 'Sum Panha',
+    role: 'អ្នកអភិវឌ្ឍ Backend និង Full-Stack',
+    viewCv: 'មើលប្រវត្តិរូប',
+    viewProjects: 'មើលគម្រោង',
     downloadPdf: 'ទាញយក PDF',
     openInNewTab: 'បើកក្នុងផ្ទាំងថ្មី',
     resumeModalTitle: 'Sum Panha — ប្រវត្តិរូប (PDF)',
-    viewProjects: 'មើលស្នាដៃ',
-    imageAlt: 'រូបភាពរបស់ Sum Panha',
-    cardSubtitle: 'វិស្វកម្មសូហ្វវែរ · សាកលវិទ្យាល័យ Limkokwing',
-    available: 'អាចទទួលការងារ',
+    mangaAlt: 'Sum Panha នៅហាងសៀវភៅ Manga',
+    bio:
+      'ក្នុងនាមជានិស្សិតវិស្វកម្មសូហ្វវែរឆ្នាំទី២ នៅសាកលវិទ្យាល័យ Limkokwing ភ្នំពេញ ខ្ញុំផ្តោតលើការបង្កើត Backend API ជាមួយ Java, Spring Boot, Oracle និង MySQL ព្រមទាំងកម្មវិធី React ស្អាតៗ — និងជាស្ថាបនិក Edunity ដែលជាគេហទំព័រអនុញ្ញាតឱ្យសិស្ស-និស្សិតរៀនសូត្រគ្រប់យ៉ាងដោយឥតគិតថ្លៃ។',
     copy: 'ចម្លង',
     copied: 'បានចម្លង',
-    facts: [
-      { label: 'សាកលវិទ្យាល័យ', value: 'Limkokwing (2024–2028)' },
-      { label: 'គោលដៅ', value: 'ហាត់ការ Backend ធនាគារ' },
-      { label: 'អាជីវកម្ម', value: 'ស្ថាបនិក Anteiku Shop' },
-      { label: 'ទីតាំង', value: 'ភ្នំពេញ, កម្ពុជា' },
+  },
+  spirit: {
+    caption: 'មួយជ្រុងទៀតនៃខ្ញុំ',
+    enter: 'ចូលទៅពិភព Anime',
+    mode: 'ពិភពនៃការស្រមៃ',
+    eyebrow: 'នៅពីក្រោយកូដ',
+    title: 'ចូលចិត្ត Anime។',
+    titleAccent: 'ពោរពេញដោយការស្រមៃ។',
+    description: 'ការចង់ដឹងដែលនាំខ្ញុំចូលទៅក្នុងសាច់រឿងល្អៗ ក៏ជំរុញឱ្យខ្ញុំបង្កើតអ្វីថ្មីៗដែរ។ នេះជាមួយជ្រុងនៃចំណូលចិត្ត Anime របស់ខ្ញុំ ជាមួយតួអង្គ Gin Ichimaru។',
+    portraitAlt: 'Gin Ichimaru ពីរឿង Bleach',
+    back: 'ត្រឡប់ទៅពិភពរបស់ខ្ញុំ',
+  },
+  timeline: {
+    educationTitle: 'ការសិក្សា',
+    experienceTitle: 'បទពិសោធន៍',
+    seeProjects: 'មើលគម្រោង',
+    education: [
+      {
+        school: 'Limkokwing University',
+        program: 'បរិញ្ញាបត្រវិស្វកម្មសូហ្វវែរ',
+        detail: 'OOP, Data Structures, Relational Databases & System Design',
+        period: '2024 – 2028',
+      },
+      {
+        school: 'Krou Yeung School',
+        program: 'សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ (Bac II)',
+        detail: 'ប្រឡងជាប់ថ្នាក់ជាតិដោយទទួលបាននិទ្ទេស B',
+        period: '2023 – 2024',
+      },
+    ],
+    experience: [
+      {
+        org: 'គម្រោង Java & Spring Boot',
+        role: 'អ្នកអភិវឌ្ឍ Backend',
+        detail: 'REST APIs, JWT auth, Oracle/MySQL ledgers និងស្ថាបត្យកម្មស្អាត',
+        period: '2026 – បច្ចុប្បន្ន',
+        projectCategory: 'backend',
+      },
+      {
+        org: 'Edunity',
+        role: 'ស្ថាបនិក និងអ្នកអភិវឌ្ឍចម្បង',
+        detail: 'បង្កើតគេហទំព័រ និងសហគមន៍សិក្សា Edunity ដែលសិស្ស-និស្សិតអាចរៀនគ្រប់យ៉ាងដោយឥតគិតថ្លៃ',
+        period: '2025 – បច្ចុប្បន្ន',
+        projectCategory: 'fullstack',
+      },
+      {
+        org: 'Limkokwing និងគម្រោងផ្ទាល់ខ្លួន',
+        role: 'អ្នកអភិវឌ្ឍ Full-Stack',
+        detail: 'ផ្ទាំង React អន្តរកម្ម គេហទំព័រ E-Commerce និង Database',
+        period: '2024 – បច្ចុប្បន្ន',
+        projectCategory: 'all',
+      },
     ],
   },
+  folders: {
+    eyebrow: 'ស្វែងយល់ពីស្នាដៃរបស់ខ្ញុំ',
+    hint: 'ដាក់ Mouse លើ Folder ដើម្បីមើលជាមុន · ចុចដើម្បីបើកផ្នែកនោះ',
+    items: [
+      {
+        id: 'projects',
+        label: 'គម្រោង',
+        count: '៧ គម្រោង',
+      },
+      {
+        id: 'skills',
+        label: 'ជំនាញ និង GitHub',
+        count: '២៣ ឧបករណ៍ · ទិន្នន័យផ្ទាល់',
+      },
+    ],
+  },
+  portfolio: {
+    title: 'ស្នាដៃ',
+    subtitle: 'គម្រោងសូហ្វវែរ ស្ថាបត្យកម្ម Backend និងបច្ចេកវិទ្យាផ្ទាល់របស់ខ្ញុំ។',
+    tabs: {
+      projects: 'គម្រោង',
+      skills: 'ជំនាញ និង GitHub',
+    },
+  },
   projects: {
-    eyebrow: 'ស្នាដៃសំខាន់ៗ',
-    title: 'គម្រោងដែលបានបង្កើត',
-    subtitle: 'ប្រព័ន្ធ Backend API គេហទំព័រ E-Commerce Full-Stack និង Database — ចុចលើកាតណាមួយដើម្បីមើលស្ថាបត្យកម្ម។',
     code: 'កូដ',
     liveDemo: 'ផ្ទាល់',
     apiDocs: 'ឯកសារ API',
@@ -74,10 +145,20 @@ const km = {
       inProgress: 'កំពុងធ្វើ',
     },
     items: {
+      edunity: {
+        title: 'Edunity',
+        description:
+          'គេហទំព័រ និងសហគមន៍សិក្សាដោយឥតគិតថ្លៃដែលខ្ញុំបានបង្កើតឡើង ដើម្បីឱ្យសិស្ស-និស្សិតអាចរៀនសូត្រគ្រប់យ៉ាងដោយមិនគិតថ្លៃ។',
+        highlights: [
+          'បង្កើតឡើងដើម្បីឱ្យធនធានសិក្សាមានគុណភាពអាចចូលរៀនបានដោយឥតគិតថ្លៃសម្រាប់សិស្សគ្រប់រូប',
+          'សហគមន៍សិក្សាបើកទូលាយសម្រាប់ចែករំលែកមេរៀន និងការសិក្សារួមគ្នា',
+          'ដាក់ដំណើរការផ្ទាល់លើ Vercel ជាមួយកូដប្រភពលើ GitHub (ReanCircle-Community)',
+        ],
+      },
       'bank-system': {
         title: 'ប្រព័ន្ធគ្រប់គ្រងធនាគារ',
         description:
-          'ប្រព័ន្ធគណនីធនាគារ ដាក់ប្រាក់ ផ្ទេរប្រាក់ និងកំណត់ត្រាប្រតិបត្តិការដោយ Java សម្រាប់ជាមូលដ្ឋានសេវាកម្ម Spring Boot។',
+          'ប្រព័ន្ធគណនីធនាគារ ដាក់ប្រាក់ ផ្ទេរប្រាក់ និងកំណត់ត្រាប្រតិបត្តិការដោយ Java សម្រាប់ជាមូលដ្ឋានសេវាកម្ម Spring Boot & Oracle។',
         highlights: [
           'ផ្ទៀងផ្ទាត់សមតុល្យ និងការផ្ទេរប្រាក់តាមគោលការណ៍ ACID',
           'រក្សាកំណត់ត្រាប្រតិបត្តិការដាក់ និងដកប្រាក់សម្រាប់ត្រួតពិនិត្យ',
@@ -92,6 +173,16 @@ const km = {
           'ប្រព័ន្ធពេញលេញភ្ជាប់ផ្ទាំងហាង Responsive ទៅកាន់ Relational Database',
           'ប្រព័ន្ធគណនី កន្ត្រកទំនិញ និងដំណើរការបញ្ជាទិញច្បាស់លាស់',
           'REST API សម្រាប់ផលិតផល ស្តុក និងការបញ្ជាទិញជាមួយការគ្រប់គ្រងកំហុស',
+        ],
+      },
+      'solar-system': {
+        title: 'ប្រព័ន្ធទិដ្ឋភាពទូទៅនៃប្រព័ន្ធព្រះអាទិត្យ',
+        description:
+          'កម្មវិធីបង្ហាញរូបភាពអន្តរកម្មដែលស្វែងយល់ពីគន្លងភព ភពនានា និងទិន្នន័យប្រព័ន្ធព្រះអាទិត្យក្នុងពេលជាក់ស្តែង។',
+        highlights: [
+          'ការធ្វើត្រាប់តាមគន្លងគោចរអន្តរកម្ម ជាមួយការកំណត់ល្បឿន និងការពង្រីក-បង្រួមតាមតម្រូវការ',
+          'ព័ត៌មានលម្អិតអំពីភពនីមួយៗ រួមមានម៉ាស សមាសធាតុបរិយាកាស និងចំនួនព្រះចន្ទ',
+          'ផ្ទាំងប្រើប្រាស់បែបងងឹត (Dark-mode) ដែលបត់បែនតាមគ្រប់ទំហំអេក្រង់ សម្រាប់ការរុករកយ៉ាងរលូនទាំងលើកុំព្យូទ័រ និងទូរស័ព្ទ',
         ],
       },
       reiatsu: {
@@ -114,16 +205,6 @@ const km = {
           'SQL Queries ការពារការកក់បន្ទប់ជាន់ថ្ងៃគ្នា',
         ],
       },
-      'anteiku-dashboard': {
-        title: 'ផ្ទាំងគ្រប់គ្រង Anteiku Shop',
-        description:
-          'ឧបករណ៍គ្រប់គ្រងស្តុក ការបញ្ជាទិញ និងផលិតផលនាំចូលពី 1688.com សម្រាប់ហាង Anime របស់ខ្ញុំ។',
-        highlights: [
-          'ពិនិត្យស្ថានភាពការបញ្ជាទិញ និងចំនួនស្តុកនៅកន្លែងតែមួយ',
-          'សម្រួលដំណើរការនាំចូលពី 1688.com និងការកំណត់តម្លៃក្នុងស្រុក',
-          'បង្កើតដោយ React Component ដែលងាយភ្ជាប់ទៅ Backend API',
-        ],
-      },
       'student-system': {
         title: 'ផ្ទាំងគ្រប់គ្រងនិស្សិត',
         description:
@@ -134,22 +215,9 @@ const km = {
           'រចនាស្រទាប់ API Client ត្រៀមភ្ជាប់ជាមួយ Spring Boot Backend',
         ],
       },
-      'solar-system': {
-  title: 'ប្រព័ន្ធទិដ្ឋភាពទូទៅនៃប្រព័ន្ធព្រះអាទិត្យ',
-  description:
-    'កម្មវិធីបង្ហាញរូបភាពអន្តរកម្មដែលស្វែងយល់ពីគន្លងភព ភពនានា និងទិន្នន័យប្រព័ន្ធព្រះអាទិត្យក្នុងពេលជាក់ស្តែង។',
-  highlights: [
-    'ការធ្វើត្រាប់តាមគន្លងគោចរអន្តរកម្ម ជាមួយការកំណត់ល្បឿន និងការពង្រីក-បង្រួមតាមតម្រូវការ',
-    'ព័ត៌មានលម្អិតអំពីភពនីមួយៗ រួមមានម៉ាស សមាសធាតុបរិយាកាស និងចំនួនព្រះចន្ទ',
-    'ផ្ទាំងប្រើប្រាស់បែបងងឹត (Dark-mode) ដែលបត់បែនតាមគ្រប់ទំហំអេក្រង់ សម្រាប់ការរុករកយ៉ាងរលូនទាំងលើកុំព្យូទ័រ និងទូរស័ព្ទ',
-  ],
-},
     },
   },
   skills: {
-    eyebrow: 'បច្ចេកវិទ្យា',
-    title: 'ឧបករណ៍ដែលខ្ញុំប្រើ',
-    subtitle: 'រៀបចំតាមផ្នែក ដើម្បីងាយស្រួលមើលជំនាញ Backend, Database, Frontend និង DevOps របស់ខ្ញុំ។',
     categories: {
       backend: 'Backend និង Database',
       frontend: 'Frontend',
@@ -157,68 +225,45 @@ const km = {
       core: 'ភាសាស្នូល និង VCS',
     },
   },
-  experience: {
-    eyebrow: 'បទពិសោធន៍ និងការសិក្សា',
-    openFor: 'អាចទទួលយក',
-    viewProjects: 'មើលគម្រោងដែលពាក់ព័ន្ធ',
-    availability: ['ហាត់ការ Backend', 'អ្នកអភិវឌ្ឍ Junior', 'Freelance'],
-    rows: [
-      {
-        period: '2026 — បច្ចុប្បន្ន',
-        title: 'អ្នកអភិវឌ្ឍ Backend',
-        subtitle: 'Java & Spring Boot REST API, MySQL/PostgreSQL, ការផ្ទៀងផ្ទាត់គណនី និងស្ថាបត្យកម្មស្អាត',
-        projectCategory: 'backend',
-      },
-      {
-        period: '2024 — បច្ចុប្បន្ន',
-        title: 'ស្ថាបនិក, Anteiku Shop',
-        subtitle: 'ប្រតិបត្តិការ E-Commerce នាំចូលពី 1688.com ដឹកជញ្ជូន និងឧបករណ៍ React',
-        projectCategory: 'fullstack',
-      },
-      {
-        period: '2024 — 2028',
-        title: 'បរិញ្ញាបត្រវិស្វកម្មសូហ្វវែរ',
-        subtitle: 'សាកលវិទ្យាល័យ Limkokwing, ភ្នំពេញ — OOP, Data Structures & Databases',
-        projectCategory: 'all',
-      },
-      {
-        period: '2023 — 2024',
-        title: 'សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ (Bac II — និទ្ទេស B)',
-        subtitle: 'សាលា Krou Yeung',
-        projectCategory: null,
-      },
-    ],
-  },
   repos: {
-    eyebrow: 'សកម្មភាព និង GitHub Repos',
+    title: 'សកម្មភាព និង GitHub Repos',
+    active: 'សកម្ម',
     viewAll: 'មើលទាំងអស់',
     updated: 'កែប្រែ',
     emptyDesc: 'កូដប្រភពនៅលើ GitHub',
-    active: 'សកម្ម',
     contributions: 'ការរួមចំណែកក្នុងឆ្នាំចុងក្រោយ',
     recentGraph: 'ក្រាហ្វសកម្មភាពថ្មីៗ',
   },
   contact: {
     eyebrow: 'ទំនាក់ទំនង',
-    title: 'មកជជែកគ្នា',
-    note:
-      'កំពុងស្វែងរកនិស្សិតហាត់ការ Java & Spring Boot ឬ Full-Stack នៅភ្នំពេញ? សូមផ្ញើអ៊ីមែលផ្ទាល់ ឬផ្ញើសារទីនេះ — ខ្ញុំឆ្លើយតបរហ័ស។',
-    nameLabel: 'ឈ្មោះ',
-    emailLabel: 'អ៊ីមែល',
-    messageLabel: 'សារ',
-    name: 'ឈ្មោះរបស់អ្នក',
-    email: 'you@company.com',
-    message: 'ព័ត៌មានអំពីតួនាទី ការហាត់ការ ឬគម្រោង...',
+    title: 'ទំនាក់ទំនង និងសៀវភៅភ្ញៀវ',
+    subtitle: 'ផ្ញើសារមកខ្ញុំផ្ទាល់អំពីឱកាសហាត់ការ ឬគម្រោង ឬទុកមតិយោបល់ខ្លីៗខាងស្តាំ។',
+    formTitle: 'ផ្ញើសារ',
+    nameLabel: 'ឈ្មោះរបស់អ្នក',
+    emailLabel: 'អ៊ីមែលរបស់អ្នក',
+    messageLabel: 'សាររបស់អ្នក',
+    namePlaceholder: 'បញ្ចូលឈ្មោះរបស់អ្នក',
+    emailPlaceholder: 'you@company.com',
+    messagePlaceholder: 'ប្រាប់ខ្ញុំអំពីឱកាសហាត់ការ តួនាទី ឬគម្រោង...',
     send: 'ផ្ញើសារ',
     sending: 'កំពុងផ្ញើ...',
     success: 'ផ្ញើសារបានជោគជ័យ! អរគុណសម្រាប់ការទាក់ទង — ខ្ញុំនឹងឆ្លើយតបវិញឆាប់ៗ។',
     error: 'មិនអាចផ្ញើសារបានទេ។ សូមផ្ញើអ៊ីមែលមក sumpanha1460@gmail.com ផ្ទាល់។',
+    findMe: 'ស្វែងរកខ្ញុំ',
     copy: 'ចម្លង',
     copied: 'បានចម្លង!',
+    guestbookTitle: 'ទុកមតិយោបល់',
+    guestbookList: 'មតិយោបល់',
+    commentName: 'ឈ្មោះ',
+    commentNamePlaceholder: 'ឈ្មោះរបស់អ្នក',
+    commentBody: 'មតិយោបល់',
+    commentPlaceholder: 'សរសេរមតិយោបល់ ឬសួស្តី...',
+    postComment: 'បង្ហោះមតិយោបល់',
+    justNow: 'មុននេះបន្តិច',
   },
   footer: {
-    description: 'និស្សិតវិស្វកម្មសូហ្វវែរ បង្កើតប្រព័ន្ធ Backend ដោយ Java & Spring Boot និងកម្មវិធី Full-Stack។',
-    builtWith: 'ភ្នំពេញ, កម្ពុជា។',
+    rights: 'Sum Panha · ភ្នំពេញ, កម្ពុជា។',
+    backToTop: 'ត្រឡប់ទៅខាងលើ',
   },
 }
 

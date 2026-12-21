@@ -1,15 +1,17 @@
+import { motion } from 'framer-motion'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import ProjectVisual from './ProjectVisual'
 import { useLanguage } from '../../hooks/useLanguage'
 
 const STATUS_STYLES = {
-  live: 'border-accent/30 bg-accent/10 text-accent',
-  backend: 'border-electric/30 bg-electric/10 text-electric',
-  fullstack: 'border-violet/35 bg-violet/15 text-violet',
-  inProgress: 'border-border-strong bg-ink-soft text-mist-faint',
+  live: 'border-[#67e8f9]/35 bg-[#67e8f9]/10 text-[#67e8f9]',
+  backend: 'border-[#3b82f6]/40 bg-[#2563eb]/15 text-[#93c5fd]',
+  fullstack: 'border-[#38bdf8]/35 bg-[#0284c7]/15 text-[#7dd3fc]',
+  inProgress: 'border-white/15 bg-white/[0.06] text-slate-300',
 }
 
 function ProjectCard({
+  index = 0,
   title,
   description,
   year,
@@ -23,15 +25,22 @@ function ProjectCard({
   onOpenDetails,
 }) {
   const { t } = useLanguage()
+  const hasAnyLink = Boolean(demo || github)
 
   return (
-    <article className="group glass flex h-full flex-col rounded-2xl p-4 transition-all duration-200 hover:border-violet/40 hover:shadow-[0_12px_32px_rgba(79,107,255,0.1)]">
+    <motion.article
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.42, delay: Math.min(index * 0.05, 0.25), ease: [0.22, 1, 0.36, 1] }}
+      className="group flex h-full flex-col rounded-2xl border border-white/10 bg-[#0d1526]/85 p-4 shadow-[0_12px_36px_rgba(0,0,0,0.4)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-1.5 hover:border-[#38bdf8]/45 hover:shadow-[0_20px_48px_rgba(37,99,235,0.2)]"
+    >
       {/* Clickable visual preview */}
       <button
         type="button"
         onClick={onOpenDetails}
         aria-label={`${title} — ${t(`projects.${detailLabelKey || 'details'}`)}`}
-        className="relative mb-4 block h-36 w-full cursor-pointer overflow-hidden rounded-xl border border-border text-left focus-visible:outline-2 focus-visible:outline-violet"
+        className="relative mb-4 block h-40 w-full cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-[#080d17] text-left focus-visible:outline-2 focus-visible:outline-cobalt"
       >
         <ProjectVisual
           visual={visual}
@@ -40,14 +49,14 @@ function ProjectCard({
         />
       </button>
 
-      {/* Title + Status */}
+      {/* Title + Year / Status */}
       <div className="flex items-start justify-between gap-2.5">
-        <h3 className="font-display text-base font-semibold leading-snug text-mist">
+        <h3 className="font-display text-base font-bold leading-snug text-white">
           {title}
         </h3>
 
         <div className="flex shrink-0 items-center gap-1.5">
-          <span className="font-mono text-[11px] text-mist-faint">{year}</span>
+          <span className="font-mono text-[11px] text-slate-400">{year}</span>
           {status && (
             <span
               className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium ${
@@ -61,7 +70,7 @@ function ProjectCard({
       </div>
 
       {/* Description */}
-      <p className="mt-2 flex-1 text-sm leading-relaxed text-mist-muted">
+      <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-300">
         {description}
       </p>
 
@@ -70,40 +79,42 @@ function ProjectCard({
         {tech.map((item) => (
           <span
             key={item}
-            className="rounded-full border border-border bg-ink-soft/60 px-2.5 py-0.5 font-mono text-[11px] text-mist-muted"
+            className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-slate-300 transition-colors group-hover:border-[#38bdf8]/30"
           >
             {item}
           </span>
         ))}
       </div>
 
-      {/* Clean Editorial Footer Links */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3.5 text-xs font-medium">
+      {/* Clean Footer Links */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3.5 text-xs font-medium">
         <div className="flex items-center gap-3">
           {demo && (
             <a
               href={demo}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-0.5 text-teal transition-opacity hover:opacity-80"
+              className="inline-flex items-center gap-0.5 text-[#67e8f9] transition-colors hover:text-white"
             >
               <span>{t('projects.liveDemo')}</span>
               <ArrowUpRight size={13} aria-hidden="true" />
             </a>
           )}
 
-          {github ? (
+          {github && (
             <a
               href={github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-0.5 text-mist-muted transition-colors hover:text-mist"
+              className="inline-flex items-center gap-0.5 text-slate-300 transition-colors hover:text-white"
             >
               <span>{t('projects.code')}</span>
               <ArrowUpRight size={13} aria-hidden="true" />
             </a>
-          ) : (
-            <span className="font-mono text-[11px] font-normal text-mist-faint">
+          )}
+
+          {!hasAnyLink && (
+            <span className="font-mono text-[11px] font-normal text-slate-500">
               {t('projects.privateRepo')}
             </span>
           )}
@@ -112,13 +123,17 @@ function ProjectCard({
         <button
           type="button"
           onClick={onOpenDetails}
-          className="inline-flex cursor-pointer items-center gap-1 text-mist transition-colors hover:text-violet"
+          className="inline-flex cursor-pointer items-center gap-1 text-slate-200 transition-colors hover:text-[#67e8f9]"
         >
           <span>{t(`projects.${detailLabelKey || 'details'}`)}</span>
-          <ArrowRight size={13} aria-hidden="true" />
+          <ArrowRight
+            size={13}
+            className="transition-transform group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
         </button>
       </div>
-    </article>
+    </motion.article>
   )
 }
 

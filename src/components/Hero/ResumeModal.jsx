@@ -32,14 +32,14 @@ function ResumeModal({ isOpen, onClose }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-border-strong bg-ink-soft p-4 shadow-2xl sm:p-6"
+        className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0f172a] p-4 text-white shadow-2xl sm:p-6"
       >
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3.5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3.5">
           <h3
             id="resume-modal-title"
-            className="font-display text-base font-semibold text-mist sm:text-lg"
+            className="font-display text-base font-semibold text-white sm:text-lg"
           >
-            {t('hero.resumeModalTitle')}
+            {t('about.resumeModalTitle')}
           </h3>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -47,36 +47,36 @@ function ResumeModal({ isOpen, onClose }) {
               href={Resume}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-mist transition-colors hover:border-violet"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/35 hover:text-white"
             >
-              <span>{t('hero.openInNewTab')}</span>
+              <span>{t('about.openInNewTab')}</span>
               <ArrowUpRight size={13} aria-hidden="true" />
             </a>
 
             <a
               href={Resume}
               download="SUMPANHA.pdf"
-              className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-electric to-violet px-4 py-1.5 text-xs font-medium text-white shadow-[0_4px_14px_rgba(79,107,255,0.3)] transition-transform hover:scale-[1.02]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-cobalt px-4 py-1.5 text-xs font-medium text-white shadow-[0_4px_14px_rgba(37,99,235,0.35)] transition-colors hover:bg-cobalt-hover"
             >
               <FileDown size={13} aria-hidden="true" />
-              <span>{t('hero.downloadPdf')}</span>
+              <span>{t('about.downloadPdf')}</span>
             </a>
 
             <button
               type="button"
               onClick={onClose}
               aria-label={t('accessibility.closeModal')}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-border text-mist-muted transition-colors hover:border-border-strong hover:text-mist"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-white/15 text-slate-300 transition-colors hover:border-white/35 hover:text-white"
             >
               <X size={16} />
             </button>
           </div>
         </div>
 
-        <div className="h-[74vh] w-full overflow-hidden rounded-xl border border-border bg-white">
+        <div className="h-[74vh] w-full overflow-hidden rounded-xl border border-white/10 bg-white">
           <iframe
             src={`${Resume}#view=FitH&navpanes=0`}
-            title={t('hero.resumeModalTitle')}
+            title={t('about.resumeModalTitle')}
             className="h-full w-full border-0"
           />
         </div>

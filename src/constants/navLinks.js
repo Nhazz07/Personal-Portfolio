@@ -1,7 +1,6 @@
 export const NAV_LINKS = [
-  { key: 'projects', href: '#work' },
-  { key: 'skills', href: '#skills' },
-  { key: 'experience', href: '#experience' },
-  { key: 'repos', href: '#repos' },
+  { key: 'home', href: '#home' },
+  { key: 'about', href: '#about' },
+  { key: 'portfolio', href: '#portfolio' },
   { key: 'contact', href: '#contact' },
 ]
